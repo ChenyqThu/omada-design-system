@@ -119,23 +119,55 @@ function safeJsonForScript(obj) {
   return JSON.stringify(obj, null, 2).replace(/<\//g, '<\\/');
 }
 
+function normalizeFlowSeed(rawSeed) {
+  const normalized = structuredClone(rawSeed);
+  const project = normalized.project;
+  if (!project.title && project.name) project.title = project.name;
+  if (!project.activeFlowId && project.scenes.length) project.activeFlowId = project.scenes[0].id;
+
+  for (const scene of project.scenes) {
+    if (!scene.title && scene.name) scene.title = scene.name;
+    let edgeSeq = 0;
+    for (const cell of scene.graph?.cells || []) {
+      if (cell.shape === 'edge') {
+        edgeSeq += 1;
+        const labelFromArray =
+          cell.labels?.[0]?.attrs?.label?.text ||
+          (typeof cell.labels?.[0]?.text === 'string' ? cell.labels[0].text : '') ||
+          (typeof cell.label === 'string' ? cell.label : '');
+        cell.data = {
+          step: edgeSeq,
+          text: labelFromArray,
+          ...(cell.data && typeof cell.data === 'object' ? cell.data : {}),
+        };
+        if (cell.labels) delete cell.labels;
+      } else {
+        if (cell.shape === 'flow-node') cell.shape = 'omada-card';
+        cell.data = cell.data && typeof cell.data === 'object' ? cell.data : {};
+      }
+    }
+  }
+  return normalized;
+}
+
 export async function buildFlowHtml(seed, options = {}) {
   const check = validateFlowSeed(seed);
   if (!check.ok) {
     throw new Error(`Invalid flow seed:\n- ${check.errors.join('\n- ')}`);
   }
+  const normalizedSeed = normalizeFlowSeed(seed);
 
-  const title = options.title || seed.project.title || 'Omada Business Flow';
+  const title = options.title || normalizedSeed.project.title || 'Omada Business Flow';
   const subtitle =
     options.subtitle ||
     'Interactive AntV X6 workflow — drag to edit, press arrow keys for step playback, or press ? for keyboard shortcuts.';
   const kicker = options.kicker || 'DYNAMIC FLOW · ANTV X6';
   const brand = options.brand || 'omada';
   const theme = options.theme || 'light';
-  const scenesMeta = seed.project.scenes.map((s) => ({ id: s.id, title: s.title || s.id }));
+  const scenesMeta = normalizedSeed.project.scenes.map((s) => ({ id: s.id, title: s.title || s.id }));
 
   const hostHtml = `<!doctype html>
-<html lang="${seed.project.locale === 'en' ? 'en' : 'zh'}" data-format="web" data-brand="${escapeHtml(brand)}" data-theme="${escapeHtml(theme)}" data-density="standard">
+<html lang="${normalizedSeed.project.locale === 'en' ? 'en' : 'zh'}" data-format="web" data-brand="${escapeHtml(brand)}" data-theme="${escapeHtml(theme)}" data-density="standard">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -182,7 +214,7 @@ export async function buildFlowHtml(seed, options = {}) {
 </main>
 
 <script id="flowSeed" type="application/json">
-${safeJsonForScript(seed)}
+${safeJsonForScript(normalizedSeed)}
 </script>
 <script src="@omada-ds/core/interactions.js"></script>
 <script src="@omada-ds/adapters/flow/omada-flow.js"></script>
