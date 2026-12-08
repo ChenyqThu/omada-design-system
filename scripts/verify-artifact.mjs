@@ -271,7 +271,7 @@ function startStaticServer(rootDir) {
   });
 }
 
-async function runRenderChecks(targets) {
+async function runRenderChecksDetailed(targets, { quiet = false } = {}) {
   const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   const serverInfo = await startStaticServer(ROOT);
   const browser = await chromium.launch({
@@ -281,6 +281,7 @@ async function runRenderChecks(targets) {
   });
 
   let allOk = true;
+  const results = [];
   try {
     for (const target of targets) {
       const abs = path.resolve(target.file);
@@ -425,10 +426,14 @@ async function runRenderChecks(targets) {
         }
 
         const relLabel = path.relative(process.cwd(), abs);
-        if (pageErrors.length > 0) {
+        const ok = pageErrors.length === 0;
+        results.push({ file: abs, ok, format, isStage: target.isStage, errors: pageErrors });
+        if (!ok) {
           allOk = false;
-          for (const e of pageErrors) console.error(`ERROR [${relLabel}] (--render) ${e}`);
-        } else {
+          if (!quiet) {
+            for (const e of pageErrors) console.error(`ERROR [${relLabel}] (--render) ${e}`);
+          }
+        } else if (!quiet) {
           console.log(
             `PASS [${relLabel}] (--render ${format}${target.isStage ? '/stage' : ' + axe contrast'}): 0 external reqs, 0 errors, 0 overflows, 0 axe violations.`,
           );
@@ -441,7 +446,35 @@ async function runRenderChecks(targets) {
     await browser.close();
     await new Promise((r) => serverInfo.server.close(r));
   }
+  return { allOk, results };
+}
+
+async function runRenderChecks(targets) {
+  const { allOk } = await runRenderChecksDetailed(targets, { quiet: false });
   return allOk;
+}
+
+export async function verifyArtifact(filePath, { render = false, allowNavigation = false } = {}) {
+  const staticRes = verifyStatic(filePath, { allowNavigation });
+  if (!staticRes.ok || !render) {
+    return {
+      ok: staticRes.ok,
+      stage: 'static',
+      isStage: staticRes.isStage,
+      errors: staticRes.errors,
+      warnings: staticRes.warnings,
+    };
+  }
+  const { results } = await runRenderChecksDetailed([staticRes], { quiet: true });
+  const r = results[0] || { ok: false, format: 'web', isStage: staticRes.isStage, errors: ['render check produced no result'] };
+  return {
+    ok: r.ok,
+    stage: 'render',
+    format: r.format,
+    isStage: r.isStage,
+    errors: r.errors,
+    warnings: staticRes.warnings,
+  };
 }
 
 async function runCli() {

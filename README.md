@@ -1,4 +1,4 @@
-# Omada Design System (`v4.1.0`)
+# Omada Design System (`v4.2.0`)
 
 Standalone, pure-Node.js **Brand Editorial & Visual Deliverable System** for TP-Link Omada, decoupled from Notion and engineered as a 6-skill plugin repository (~5.5 MB Git-tracked, zero Python `pip` dependencies).
 
@@ -89,6 +89,8 @@ All 4 sub-brand palettes are verified `>= 4.5:1` WCAG AA in both light and dark 
 - `data-brand="festa"` — Cloud Indigo (`#4F46E5`)
 
 ## 5. Development & Verification Scripts
+
+- `pnpm mcp:serve` / `omada-ds serve-mcp` — Launch the full-power Remote MCP server (`Streamable HTTP` + `OAuth 2.1` + `Bearer API Key`, see [mcp/README.md](./mcp/README.md)).
 
 - `pnpm build` — Sync tokens, build all `samples/*.html`, compile `flow-ztp`, `radar-sdn`, `timeline-evolution` JSON seeds, and build all 4 Omada Stageshow gold HTMLs into `dist/`.
 - `pnpm check:tokens` — Verify `core/tokens.snapshot.json`, `omada-ui-kit` foundation alignment, and 8/8 `data-brand × data-theme` WCAG AA contrast ratios.

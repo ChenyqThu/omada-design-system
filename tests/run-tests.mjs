@@ -5,6 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,6 +22,7 @@ import { validateRadarSeed, buildRadarHtml } from '../scripts/build-radar.mjs';
 import { validateTimelineSeed, buildTimelineHtml } from '../scripts/build-timeline.mjs';
 import { generateQrSvg } from '../scripts/generate-qr.mjs';
 import { buildArtifactFile } from '../scripts/build-artifact.mjs';
+import { createMcpServer } from '../mcp/server.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -377,5 +379,151 @@ test('omada-ds CLI: one entry dispatches every skill command from any cwd; skill
     assert.ok(fs.existsSync(p), `Missing ${rel}`);
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
     assert.equal(parsed.version, pkg.version, `${rel} version must match package.json`);
+  }
+});
+
+test('remote MCP server: OAuth 2.1 (DCR + PKCE + client_credentials), Bearer auth, JSON-RPC tools & hosted artifacts', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omada-ds-mcp-test-'));
+  const app = createMcpServer({ port: 0, bind: '127.0.0.1', stateDir: dir });
+  try {
+    const { publicUrl } = await app.start();
+    const ownerKey = fs.readFileSync(app.auth.ownerKeyFile, 'utf8').trim();
+    assert.ok(ownerKey.startsWith('omada_ak_'));
+
+    // 1. Health & OAuth 2.1 Discovery
+    const health = await fetch(`${publicUrl}/health`).then((r) => r.json());
+    assert.equal(health.ok, true);
+    assert.equal(health.toolsCount, 8);
+
+    const prm = await fetch(`${publicUrl}/.well-known/oauth-protected-resource`).then((r) => r.json());
+    assert.equal(prm.resource, `${publicUrl}/mcp`);
+
+    const asm = await fetch(`${publicUrl}/.well-known/oauth-authorization-server`).then((r) => r.json());
+    assert.equal(asm.token_endpoint, `${publicUrl}/token`);
+    assert.equal(asm.registration_endpoint, `${publicUrl}/register`);
+
+    // 2. Unauthenticated /mcp -> 401 with WWW-Authenticate resource_metadata
+    const unauth = await fetch(`${publicUrl}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' }),
+    });
+    assert.equal(unauth.status, 401);
+    assert.ok((unauth.headers.get('www-authenticate') || '').includes('resource_metadata='));
+
+    // 3. RFC 7591 Dynamic Client Registration + Authorization Code + PKCE S256
+    const regResp = await fetch(`${publicUrl}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        client_name: 'Notion Test Connector',
+        redirect_uris: ['https://notion.so/oauth/callback'],
+        grant_types: ['authorization_code', 'refresh_token'],
+        token_endpoint_auth_method: 'none',
+      }),
+    });
+    assert.equal(regResp.status, 201);
+    const dcr = await regResp.json();
+    assert.ok(dcr.client_id.startsWith('omada_cl_'));
+
+    const codeVerifier = crypto.randomBytes(32).toString('base64url');
+    const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+    const authPageResp = await fetch(
+      `${publicUrl}/authorize?client_id=${encodeURIComponent(dcr.client_id)}&redirect_uri=${encodeURIComponent('https://notion.so/oauth/callback')}&response_type=code&code_challenge=${codeChallenge}&code_challenge_method=S256&state=xyz123`,
+    );
+    assert.equal(authPageResp.status, 200);
+    const authHtml = await authPageResp.text();
+    const csrfMatch = authHtml.match(/name="csrf_token"\s+value="([^"]+)"/);
+    assert.ok(csrfMatch, 'Authorize form must contain csrf_token');
+
+    const approveResp = await fetch(`${publicUrl}/authorize`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: dcr.client_id,
+        redirect_uri: 'https://notion.so/oauth/callback',
+        state: 'xyz123',
+        code_challenge: codeChallenge,
+        code_challenge_method: 'S256',
+        scope: 'read build',
+        csrf_token: csrfMatch[1],
+        owner_key: ownerKey,
+      }),
+    });
+    assert.equal(approveResp.status, 302);
+    const loc = new URL(approveResp.headers.get('location'));
+    assert.equal(loc.searchParams.get('state'), 'xyz123');
+    const authCode = loc.searchParams.get('code');
+    assert.ok(authCode && authCode.startsWith('omada_ac_'));
+
+    // Wrong verifier fails
+    const badPkce = await fetch(`${publicUrl}/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'authorization_code',
+        client_id: dcr.client_id,
+        redirect_uri: 'https://notion.so/oauth/callback',
+        code: authCode,
+        code_verifier: 'wrong-verifier',
+      }),
+    });
+    assert.equal(badPkce.status, 400);
+
+    // 4. client_credentials grant + full MCP initialize -> tools/list -> omada_build_radar -> fetch artifact
+    const ccClient = app.auth.registerClient({
+      client_name: 'mbp-test',
+      grant_types: ['client_credentials'],
+    });
+    const tokResp = await fetch(`${publicUrl}/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        client_id: ccClient.client_id,
+        client_secret: ccClient.client_secret,
+      }),
+    });
+    assert.equal(tokResp.status, 200);
+    const { access_token: accessToken } = await tokResp.json();
+    assert.ok(accessToken.startsWith('omada_at_'));
+
+    const rpc = (payload) =>
+      fetch(`${publicUrl}/mcp`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      }).then((r) => r.json());
+
+    const init = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } });
+    assert.equal(init.result.serverInfo.name, 'omada-design-system');
+
+    const list = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    assert.equal(list.result.tools.length, 8);
+
+    const radarSeed = JSON.parse(fs.readFileSync(path.join(ROOT, 'samples/radar-sdn-seed.json'), 'utf8'));
+    const buildRes = await rpc({
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: { name: 'omada_build_radar', arguments: { seed: radarSeed, slug: 'test-radar', verifyRender: false } },
+    });
+    assert.equal(buildRes.result.isError, false);
+    const built = JSON.parse(buildRes.result.content[0].text);
+    assert.equal(built.ok, true);
+    assert.ok(built.previewUrl.startsWith(`${publicUrl}/artifacts/test-radar-`));
+
+    const artResp = await fetch(built.previewUrl);
+    assert.equal(artResp.status, 200);
+    assert.ok((artResp.headers.get('content-security-policy') || '').includes("connect-src 'none'"));
+    const artHtml = await artResp.text();
+    assert.ok(artHtml.includes('id="omadaRadarHost"'));
+  } finally {
+    await app.close();
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

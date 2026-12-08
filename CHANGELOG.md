@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.2.0 — 2026-12-07
+
+Full-power Remote MCP Server (`Streamable HTTP` + `OAuth 2.1` + `Static Bearer API Key`) for Notion AI, Claude.ai, Claude Code, Cursor, and Antigravity.
+
+### Added
+- `mcp/` (`oauth.mjs`, `tools.mjs`, `server.mjs`, `admin-cli.mjs`): zero-extra-dependency Streamable HTTP MCP server exposing 8 tools (`omada_get_spec`, `omada_query_assets`, `omada_generate_qr`, `omada_build_radar`, `omada_build_timeline`, `omada_build_flow`, `omada_build_artifact` with `.pptx`/`.pdf` export + Headless Chrome WCAG AA verification, and `omada_get_stage`) plus hosted capability artifact URLs (`/artifacts/*`).
+- OAuth 2.1 discovery (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`), RFC 7591 Dynamic Client Registration (`/register`), PKCE `S256` consent (`/authorize` gated by Owner API Key), and `/token` (`authorization_code`, `client_credentials`, `refresh_token`).
+- `mcp/deploy/install-mac-mini.sh` & `mcp/README.md`: idempotent Mac mini `launchd` + dedicated Cloudflare Tunnel (`omada-ds.chenge.ink`) deployment kit.
+- Programmatic exports `queryAssets` in `scripts/query-assets.mjs` and `verifyArtifact` in `scripts/verify-artifact.mjs`; `serve-mcp` and `mcp-auth` commands in `bin/omada-ds.mjs`.
+
 ## 4.1.0 — 2026-12-07
 
 Standalone multi-agent plugin release adding competitive benchmark visualization, a portable single-entry CLI, and cross-agent plugin manifests.

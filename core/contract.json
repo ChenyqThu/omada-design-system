@@ -1,6 +1,6 @@
 {
   "name": "Omada Design System",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "Compatibility metadata; CSS is authoritative. Selector-aware generated values are in tokens.snapshot.json.",
   "brand": {
     "primary": " #00A870",

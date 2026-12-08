@@ -27,6 +27,8 @@ const COMMANDS = {
   'mermaid-extract': 'scripts/mermaid-extract.mjs',
   'build-stage': 'adapters/stage/scripts/build_stage.mjs',
   'build-stage-map': 'adapters/stage/scripts/build_stage_map.mjs',
+  'serve-mcp': 'mcp/server.mjs',
+  'mcp-auth': 'mcp/admin-cli.mjs',
 };
 
 const [command, ...args] = process.argv.slice(2);

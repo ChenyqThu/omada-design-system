@@ -1,7 +1,7 @@
 {
   "name": "omada-design-system",
   "displayName": "Omada Design System",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "TP-Link Omada Brand Editorial & Visual Deliverable System: 27-type editorial diagrams, AntV X6 dynamic flows, 1920x1080 decks (.pptx), A4 flyers & datasheets (.pdf), Stageshow web motion, and multi-level radar + Smart Axis-Break version timelines.",
   "logo": "core/assets/omada-o-mark.svg",
   "suggestedPrompts": [

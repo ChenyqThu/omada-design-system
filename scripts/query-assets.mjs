@@ -17,73 +17,108 @@ const MANIFEST_PATH = path.join(ROOT, 'core/uikit-assets.json');
 
 function loadManifest() {
   if (!fs.existsSync(MANIFEST_PATH)) {
-    console.error('Missing core/uikit-assets.json. Run: pnpm sync:uikit');
-    process.exit(1);
+    throw new Error('Missing core/uikit-assets.json. Run: pnpm sync:uikit');
   }
   return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
 }
 
-const args = process.argv.slice(2);
-const cmd = args[0] || 'info';
-const bundledOnly = args.includes('--bundled');
-const inlineMode = args.includes('--inline');
-const positional = args.slice(1).filter((a) => !a.startsWith('--'));
-const manifest = loadManifest();
+export function queryAssets({ mode = 'info', query = '', category = '', bundledOnly = false, inline = false } = {}) {
+  const manifest = loadManifest();
 
-if (cmd === 'info') {
-  console.log(
-    JSON.stringify(
-      {
-        sourceRepo: manifest.sourceRepo,
-        sourceVersion: manifest.sourceVersion,
-        counts: manifest.counts,
-      },
-      null,
-      2,
-    ),
-  );
-} else if (cmd === 'list') {
-  const cat = positional[0];
-  const rows = manifest.entries.filter(
-    (e) => (!cat || e.category === cat) && (!bundledOnly || e.bundled),
-  );
-  for (const r of rows.slice(0, 80)) {
-    console.log(`${r.slug.padEnd(42)} [${r.format}${r.bundled ? ', bundled' : ', uikit'}]  ${r.localPath || r.sourcePath}`);
+  if (mode === 'info') {
+    return {
+      sourceRepo: manifest.sourceRepo,
+      sourceVersion: manifest.sourceVersion,
+      counts: manifest.counts,
+    };
   }
-  if (rows.length > 80) console.log(`... and ${rows.length - 80} more`);
-} else if (cmd === 'search') {
-  const q = (positional[0] || '').toLowerCase();
-  if (!q) {
-    console.error('Usage: node scripts/query-assets.mjs search <keyword>');
-    process.exit(1);
-  }
-  const hits = manifest.entries.filter((e) => {
-    if (bundledOnly && !e.bundled) return false;
-    return (
-      e.slug.toLowerCase().includes(q) ||
-      e.tags.some((t) => t.toLowerCase().includes(q))
+
+  if (mode === 'list') {
+    const rows = manifest.entries.filter(
+      (e) => (!category || e.category === category) && (!bundledOnly || e.bundled),
     );
-  });
-  for (const h of hits.slice(0, 40)) {
-    console.log(`${h.slug.padEnd(42)} [${h.format}${h.bundled ? ', bundled' : ', uikit'}]  ${h.localPath || h.sourcePath}`);
+    return {
+      total: rows.length,
+      entries: rows.slice(0, 80).map((r) => ({
+        slug: r.slug,
+        category: r.category,
+        format: r.format,
+        bundled: Boolean(r.bundled),
+        path: r.localPath || r.sourcePath,
+      })),
+    };
   }
-  console.log(`Total matches: ${hits.length}`);
-} else if (cmd === 'snippet') {
-  const slug = positional[0];
-  const entry = manifest.entries.find((e) => e.slug === slug);
-  if (!entry) {
-    console.error(`Unknown asset slug: ${slug}`);
+
+  if (mode === 'search') {
+    const q = String(query || '').toLowerCase().trim();
+    if (!q) throw new Error('search requires a non-empty query keyword');
+    const hits = manifest.entries.filter((e) => {
+      if (bundledOnly && !e.bundled) return false;
+      return e.slug.toLowerCase().includes(q) || (e.tags || []).some((t) => t.toLowerCase().includes(q));
+    });
+    return {
+      total: hits.length,
+      entries: hits.slice(0, 40).map((h) => ({
+        slug: h.slug,
+        category: h.category,
+        format: h.format,
+        bundled: Boolean(h.bundled),
+        path: h.localPath || h.sourcePath,
+      })),
+    };
+  }
+
+  if (mode === 'snippet') {
+    const slug = String(query || '').trim();
+    const entry = manifest.entries.find((e) => e.slug === slug);
+    if (!entry) throw new Error(`Unknown asset slug: ${slug}`);
+    const aliasPath = entry.bundled ? `@omada-ds/${entry.localPath}` : `@uikit/${entry.sourcePath}`;
+    if (inline && entry.format === 'svg' && entry.bundled) {
+      const svg = fs.readFileSync(path.join(ROOT, entry.localPath), 'utf8').trim();
+      return { slug: entry.slug, aliasPath, format: entry.format, snippet: svg };
+    }
+    const alt = entry.slug.split('/').pop().replace(/[-_]+/g, ' ');
+    return { slug: entry.slug, aliasPath, format: entry.format, snippet: `<img src="${aliasPath}" alt="${alt}" />` };
+  }
+
+  throw new Error('Unknown mode. Use: info | list | search | snippet');
+}
+
+function runCli() {
+  const args = process.argv.slice(2);
+  const cmd = args[0] || 'info';
+  const bundledOnly = args.includes('--bundled');
+  const inline = args.includes('--inline');
+  const positional = args.slice(1).filter((a) => !a.startsWith('--'));
+
+  if (cmd === 'info') {
+    console.log(JSON.stringify(queryAssets({ mode: 'info' }), null, 2));
+  } else if (cmd === 'list') {
+    const res = queryAssets({ mode: 'list', category: positional[0] || '', bundledOnly });
+    for (const r of res.entries) {
+      console.log(`${r.slug.padEnd(42)} [${r.format}${r.bundled ? ', bundled' : ', uikit'}]  ${r.path}`);
+    }
+    if (res.total > res.entries.length) console.log(`... and ${res.total - res.entries.length} more`);
+  } else if (cmd === 'search') {
+    const res = queryAssets({ mode: 'search', query: positional[0] || '', bundledOnly });
+    for (const h of res.entries) {
+      console.log(`${h.slug.padEnd(42)} [${h.format}${h.bundled ? ', bundled' : ', uikit'}]  ${h.path}`);
+    }
+    console.log(`Total matches: ${res.total}`);
+  } else if (cmd === 'snippet') {
+    const res = queryAssets({ mode: 'snippet', query: positional[0] || '', inline });
+    console.log(res.snippet);
+  } else {
+    console.error('Unknown command. Use: info | list | search | snippet');
     process.exit(1);
   }
-  const aliasPath = entry.bundled ? `@omada-ds/${entry.localPath}` : `@uikit/${entry.sourcePath}`;
-  if (inlineMode && entry.format === 'svg' && entry.bundled) {
-    const svg = fs.readFileSync(path.join(ROOT, entry.localPath), 'utf8').trim();
-    console.log(svg);
-  } else {
-    const alt = entry.slug.split('/').pop().replace(/[-_]+/g, ' ');
-    console.log(`<img src="${aliasPath}" alt="${alt}" />`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    runCli();
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
   }
-} else {
-  console.error('Unknown command. Use: info | list | search | snippet');
-  process.exit(1);
 }

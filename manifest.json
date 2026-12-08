@@ -1,6 +1,6 @@
 {
   "system": "Omada Design System",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "architecture": "Standalone pure-Node multi-skill repository (6 orthogonal skills + shared editorial core + omada-ui-kit asset/token bridge).",
   "ecosystem": {
     "knowledge": "jarvis-kos (source_id: omada — Omada Brain)",
