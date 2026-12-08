@@ -2,7 +2,7 @@
 name: omada-benchmark
 description: >-
   Build interactive, zero-network competitive benchmark reports and version evolution
-  timelines in Omada Design System v4.1.0: multi-level drill-down radar charts
+  timelines in Omada Design System v4.2.1: multi-level drill-down radar charts
   (L1 Overview -> L2 Sub-Dimensions -> L3 Evidence Table + release time evolution)
   and 4-track Smart Axis-Break version timelines (Best-Fit anti-collision layout,
   non-linear // gap compression, Perfect Zoom, live type/tag filtering). Compatible
@@ -11,7 +11,7 @@ description: >-
   radar benchmark, drill-down radar, axis-break timeline, version timeline.
 ---
 
-# Omada Benchmark & Evolution (`omada-benchmark` · v4.1.0)
+# Omada Benchmark & Evolution (`omada-benchmark` · v4.2.1)
 
 Build interactive, publication-grade competitive evaluations and product history visuals with **zero external runtime dependencies** (pure native SVG + DOM adapters inside `omada-design-system`).
 

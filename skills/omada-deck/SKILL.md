@@ -3,21 +3,21 @@ name: omada-deck
 description: >-
   Build 1920x1080 TP-Link Omada presentations (L01-L11 Swiss editorial layouts)
   and interactive narrative technical briefs (flip cards, steppers, parent-child
-  fold tables, modals, Omada.keys shortcuts) in Omada Design System v4.1.0.
+  fold tables, modals, Omada.keys shortcuts) in Omada Design System v4.2.1.
   Compiles to zero-network HTML and exports native editable PowerPoint (.pptx)
   via PptxGenJS + Headless Chrome geometry extraction.
   Triggers: PPT, Deck, 演示文稿, 汇报幻灯片, 方案简报, 技术汇报页, slide deck, pptx.
 ---
 
-# Omada Deck & Narrative Brief (`omada-deck` · v4.1.0)
+# Omada Deck & Narrative Brief (`omada-deck` · v4.2.1)
 
 Create executive-ready `1920×1080` slide decks (`data-format="deck"`) with native editable `.pptx` export, plus interactive narrative briefing pages (`data-format="web"`).
 
 ## Ecosystem Handoff Rules
-- **Controller v6.3 product UI demos / PRD interactive prototypes** → use `omada-ui-kit` (never fake Controller UIs with generic deck cards).
+- **Controller v6.3 product UI demos / PRD interactive prototypes** → use `omada-ui-kit` *(local sibling skill/repo — NOT exposed by `omada-design-system` Remote MCP; never fake Controller UIs with generic deck cards)*.
 - **Interactive multi-level capability radar or Smart Axis-Break version timeline** → use `omada-benchmark` (standalone or embedded via `.radar-host` / `.timeline-host` in `data-format="web"` briefs).
 - **A4 print flyers, hardware datasheets, or PDF one-pagers** → use `omada-flyer`.
-- **Rendered MP4 launch/promo videos** → use `omada-reel` (`omada-promo-director`).
+- **Rendered MP4 launch/promo videos** → use `omada-reel` (`omada-promo-director`) *(local sibling studio repo — NOT exposed by `omada-design-system` Remote MCP)*.
 - **Real KPIs, roadmaps, or hardware specs** → query `jarvis-kos` (`source_id: "omada"`) first; never fabricate business metrics without labeling DEMO.
 
 ## CLI Entry

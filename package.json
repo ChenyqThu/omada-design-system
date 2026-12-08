@@ -1,6 +1,6 @@
 {
   "name": "@chenyqthu/omada-design-system",
-  "version": "4.2.0",
+  "version": "4.2.1",
   "description": "Omada Brand Editorial & Visual Deliverable System (Deck, Flyer/Datasheet, 27-Type Editorial Diagrams, AntV X6 Dynamic Flows, Stageshow Web Motion, Multi-Level Radar & Axis-Break Timeline Benchmarks) — standalone pure-Node multi-skill repository.",
   "license": "MIT",
   "type": "module",

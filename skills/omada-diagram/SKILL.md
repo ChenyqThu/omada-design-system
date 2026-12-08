@@ -3,21 +3,21 @@ name: omada-diagram
 description: >-
   Create or redraw editorial-quality TP-Link Omada diagrams (architecture, sequence,
   swimlane, matrix, roadmap, layered stack, ER, data flow, charts) in self-contained
-  HTML/SVG/PNG using Omada Design System v4.1.0. Routes among 27 canonical types,
+  HTML/SVG/PNG using Omada Design System v4.2.1. Routes among 27 canonical types,
   extracts and redraws Mermaid/draw.io sources in pure Node.js, bridges official
   Omada hardware/topology SVGs from omada-ui-kit, and enforces WCAG AA verification.
   Triggers: 架构图, 叙事图, 时序图, 泳道图, 矩阵图, 重绘 Mermaid, 重绘 draw.io, editorial diagram.
 ---
 
-# Omada Diagram (`omada-diagram` · v4.1.0)
+# Omada Diagram (`omada-diagram` · v4.2.1)
 
 Build static, editorial-grade narrative diagrams that communicate one crisp claim per visual using `omada-design-system` tokens and bridged official hardware/topology SVGs.
 
 ## Ecosystem Handoff Rules
 - **Editable / drag-and-drop / step-playable business flow canvas** → switch to `omada-flow` (AntV X6).
 - **Interactive multi-level drill-down capability radar or Smart Axis-Break version timeline** → switch to `omada-benchmark`.
-- **Live Omada Controller v6.3 UI topology or PRD prototype** → switch to `omada-ui-kit`.
-- **Rendered MP4 promo videos** → switch to `omada-reel` (`omada-promo-director`).
+- **Live Omada Controller v6.3 UI topology or PRD prototype** → switch to `omada-ui-kit` *(local sibling skill/repo — NOT exposed by `omada-design-system` Remote MCP; `omada_query_assets` only provides static bridged SVGs/PNGs)*.
+- **Rendered MP4 promo videos** → switch to `omada-reel` (`omada-promo-director`) *(local sibling studio repo — NOT exposed by `omada-design-system` Remote MCP)*.
 - **Factual product specs, SKUs, or version claims** → query `jarvis-kos` (`source_id: "omada"`) first; never invent metrics or hardware specs.
 
 ## CLI Entry

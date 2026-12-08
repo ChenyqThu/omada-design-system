@@ -156,7 +156,7 @@ export function createMcpServer({
             version: PKG.version,
           },
           instructions:
-            'TP-Link Omada Design System Remote MCP. Start with omada_get_spec to inspect design rules/schemas, omada_query_assets for official hardware SVGs, then call omada_build_radar / omada_build_timeline / omada_build_flow / omada_build_artifact to generate verified standalone HTML, editable PPTX, and borderless A4 PDF links.',
+            'TP-Link Omada Design System Remote MCP (unified v4.2.1). Live capabilities: spec/template lookup (omada_get_spec, including topic="migration" for v3.4.0 Notion Skill upgrade mapping), static bridged hardware/icon SVGs (omada_query_assets — static graphics ONLY, not React UI Kit), offline SVG QR (omada_generate_qr), standalone HTML + WCAG 2.1 AA Chrome verification + editable 16:9 .pptx / borderless A4 .pdf (omada_build_artifact), AntV X6 interactive flows (omada_build_flow), multi-level radars (omada_build_radar), Smart Axis-Break timelines (omada_build_timeline), and 4 prebuilt Omada gold Stageshow previews (omada_get_stage). IMPORTANT BOUNDARIES: Interactive Controller v6.3 PRD React prototypes (omada-ui-kit) and rendered MP4 promo videos (omada-reel) are separate local sibling tools NOT connected to this MCP — never claim this MCP can build React UI Kit prototypes or MP4 videos.',
         },
       };
     }
@@ -198,6 +198,12 @@ export function createMcpServer({
               mimeType: 'text/markdown',
               description: 'Core visual, typography, WCAG AA contrast, and anti-gradient rules.',
             },
+            {
+              uri: 'omada://migration',
+              name: 'Legacy Notion v3.4.0 Migration & Capability Boundaries',
+              mimeType: 'text/markdown',
+              description: 'v3.4.0 -> v4.2.1 migration matrix, MCP boundaries vs omada-ui-kit/omada-reel, and future integration plans.',
+            },
           ],
         },
       };
@@ -220,6 +226,21 @@ export function createMcpServer({
           id,
           result: {
             contents: [{ uri, mimeType: 'text/markdown', text: fs.readFileSync(path.join(ROOT, 'core/rules.md'), 'utf8') }],
+          },
+        };
+      }
+      if (uri === 'omada://migration') {
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            contents: [
+              {
+                uri,
+                mimeType: 'text/markdown',
+                text: fs.readFileSync(path.join(ROOT, 'docs/MIGRATION-FROM-NOTION-V3.4.md'), 'utf8'),
+              },
+            ],
           },
         };
       }

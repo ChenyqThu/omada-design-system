@@ -1,4 +1,4 @@
-# Omada Design System Remote MCP (`v4.2.0`)
+# Omada Design System Remote MCP (`v4.2.1`)
 
 Full-power **Streamable HTTP MCP** server with dual-mode **OAuth 2.1 + Static Bearer API Key** authentication, zero extra npm dependencies, and hosted HTTPS artifact preview/download URLs (`/artifacts/*.html`, `.pptx`, `.pdf`).
 
@@ -13,14 +13,18 @@ Full-power **Streamable HTTP MCP** server with dual-mode **OAuth 2.1 + Static Be
 ## Exposed MCP Tools (8)
 | Tool | Purpose |
 | :--- | :--- |
-| `omada_get_spec` | Read `core/rules.md`, tokens, all 6 `SKILL.md`, 27 diagram recipes, `L01–L11` layouts, adapter specs, and samples |
-| `omada_query_assets` | Search & fetch bridged `@chenyqthu/omada-ui-kit` official hardware, topology, client, and icon SVGs |
+| `omada_get_spec` | Read `core/rules.md`, tokens, all 6 `SKILL.md`, 27 diagram recipes, `L01–L11` layouts, adapter specs, samples, and `v3.4.0` migration guide (`topic="migration"`) |
+| `omada_query_assets` | Search & fetch 272 static bridged `@chenyqthu/omada-ui-kit` official hardware, topology, client, and icon SVGs *(static assets only — NOT full interactive React UI Kit)* |
 | `omada_generate_qr` | Generate offline WCAG-accessible inline `<svg role="img">` QR codes |
 | `omada_build_radar` | Compile multi-level drill-down capability radar (`L1 → L2 → L3` + `timeSnapshots`, native or `tools.chenge.ink` JSON) + Headless Chrome WCAG AA verification |
 | `omada_build_timeline` | Compile 4-track Smart Axis-Break version timeline (`//` compression, Perfect Zoom) + WCAG AA verification |
 | `omada_build_flow` | Compile interactive AntV X6 business/system flow + WCAG AA verification |
-| `omada_build_artifact` | Compile any Omada HTML (diagrams, briefs, decks, flyers) + WCAG AA render gate + optional editable `.pptx` or borderless A4 `.pdf` export |
-| `omada_get_stage` | List or serve standalone Stageshow looping product motion stages |
+| `omada_build_artifact` | Compile any Omada HTML (diagrams, briefs, decks, flyers) + WCAG AA render gate + optional editable `.pptx` (CJK `PingFang SC` + Latin `Manrope`) or borderless A4 `.pdf` export |
+| `omada_get_stage` | List 4 Omada gold + 72 upstream Stageshow motion stages and serve prebuilt standalone previews for the 4 Omada gold stages *(custom TSX authoring requires local Vite/React checkout; does NOT render MP4 video)* |
+
+## Capability Boundaries & Legacy `v3.4.0` Migration
+See [docs/MIGRATION-FROM-NOTION-V3.4.md](../docs/MIGRATION-FROM-NOTION-V3.4.md) (also readable over MCP via `omada_get_spec(topic="migration")` or resource `omada://migration`):
+- **Not connected in this Remote MCP**: **`omada-ui-kit`** (interactive React `S*` Controller UI prototypes) and **`omada-reel`** (rendered MP4 launch/promo videos). Do not treat `omada_query_assets` as full `omada-ui-kit` or expect MP4 video rendering from this server.
 
 ## Client Connection Recipes
 

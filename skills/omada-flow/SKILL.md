@@ -2,19 +2,19 @@
 name: omada-flow
 description: >-
   Generate offline, self-contained interactive business and system flow diagrams
-  powered by AntV X6 in Omada Design System v4.1.0. Supports JSON-only fast build,
+  powered by AntV X6 in Omada Design System v4.2.1. Supports JSON-only fast build,
   multi-scene switching, drag-and-drop editing, step-by-step keyboard playback
   with cross-iframe hostkey forwarding, bilingual zh/en toggle, and JSON round-trip.
   Triggers: 动态流程图, 可编辑流程图, 分步播放流程, X6 流程图, 业务链路图, interactive flow.
 ---
 
-# Omada Flow (`omada-flow` · v4.1.0)
+# Omada Flow (`omada-flow` · v4.2.1)
 
 Create interactive, editable, step-playable business and system flows powered by the offline self-contained AntV X6 studio.
 
 ## Ecosystem Handoff Rules
 - **Static architectural / narrative diagram (no drag/edit/playback needed)** → use `omada-diagram`.
-- **Live Controller v6.3 network topology UI (`STopologyCanvas`)** → use `omada-ui-kit`.
+- **Live Controller v6.3 network topology UI (`STopologyCanvas`)** → use `omada-ui-kit` *(local sibling skill/repo — NOT exposed by `omada-design-system` Remote MCP)*.
 - **Factual product workflows or operational procedures** → query `jarvis-kos` (`source_id: "omada"`) first; mark illustrative samples explicitly as DEMO.
 
 ## CLI Entry

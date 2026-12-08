@@ -1,6 +1,7 @@
 {
   "system": "Omada Design System",
-  "version": "4.2.0",
+  "version": "4.2.1",
+  "versioningPolicy": "Unified monorepo version across CLI, Remote MCP, adapters, and all 6 sub-skills.",
   "architecture": "Standalone pure-Node multi-skill repository (6 orthogonal skills + shared editorial core + omada-ui-kit asset/token bridge).",
   "ecosystem": {
     "knowledge": "jarvis-kos (source_id: omada — Omada Brain)",

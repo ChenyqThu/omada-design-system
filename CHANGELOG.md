@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.2.1 — 2026-12-08
+
+Remote MCP clarity, unified versioning, migration documentation, and CJK PPTX polish (based on live Notion AI integration audit).
+
+### Fixed & Added
+- Unified monorepo version tag (`v4.2.1`) across all 6 `skills/*/SKILL.md`, adapter specs, core rules, manifests, and sample headers, with an automated version-drift guard in `tests/run-tests.mjs`.
+- Added [docs/MIGRATION-FROM-NOTION-V3.4.md](./docs/MIGRATION-FROM-NOTION-V3.4.md) (exposed directly over MCP via `omada_get_spec(topic="migration")` and resource `omada://migration`), mapping legacy Notion Skill `v3.4.0` → Remote MCP `v4.2.1` and detailing integration plans for unconnected sibling tools `omada-ui-kit` and `omada-reel`.
+- Hardened MCP `initialize` instructions, `omada_get_spec(topic="overview")` `capabilityBoundaries`, `omada_query_assets`, and `omada_get_stage` descriptions so remote agents clearly distinguish live MCP tools from static bridged assets and unconnected local sibling repos (`omada-ui-kit`, `omada-reel`).
+- `scripts/export-pptx.mjs`: auto-selects `PingFang SC` fontFace for CJK text runs (keeping `Manrope` for Latin/numeric runs and `Menlo` for monospace), improving Chinese display in exported `.pptx` slides.
+- Added `embedCjk` passthrough parameter to `omada_build_radar`, `omada_build_timeline`, and `omada_build_flow`.
+
 ## 4.2.0 — 2026-12-07
 
 Full-power Remote MCP Server (`Streamable HTTP` + `OAuth 2.1` + `Static Bearer API Key`) for Notion AI, Claude.ai, Claude Code, Cursor, and Antigravity.

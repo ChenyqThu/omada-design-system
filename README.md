@@ -1,4 +1,4 @@
-# Omada Design System (`v4.2.0`)
+# Omada Design System (`v4.2.1`)
 
 Standalone, pure-Node.js **Brand Editorial & Visual Deliverable System** for TP-Link Omada, decoupled from Notion and engineered as a 6-skill plugin repository (~5.5 MB Git-tracked, zero Python `pip` dependencies).
 

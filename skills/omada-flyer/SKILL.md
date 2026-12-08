@@ -3,19 +3,19 @@ name: omada-flyer
 description: >-
   Create A4 print-ready TP-Link Omada flyers, 2-page hardware datasheets,
   solution briefs, competitor comparison one-pagers, and single-sheet quote/certificate
-  documents (.omd-doc) in Omada Design System v4.1.0. Includes offline accessible
+  documents (.omd-doc) in Omada Design System v4.2.1. Includes offline accessible
   SVG QR code generation, bridged omada-ui-kit hardware assets, and borderless A4
   PDF export with exact page-count verification.
   Triggers: Flyer, 海报, A4 一页纸, Datasheet, 规格书, 方案对比单页, 报价单, PDF 打印.
 ---
 
-# Omada Flyer & Print Datasheet (`omada-flyer` · v4.1.0)
+# Omada Flyer & Print Datasheet (`omada-flyer` · v4.2.1)
 
 Build crisp A4 (`210mm × 297mm` / `794×1123px`, `data-format="print"`) print-ready marketing and technical documents with offline SVG QR codes and borderless PDF export.
 
 ## Ecosystem Handoff Rules
 - **16:9 presentation slides** → use `omada-deck`.
-- **Interactive Controller UI prototype** → use `omada-ui-kit`.
+- **Interactive Controller UI prototype** → use `omada-ui-kit` *(local sibling skill/repo — NOT exposed by `omada-design-system` Remote MCP)*.
 - **Real SKU specs, dimensions, RF rates, and competitor evidence** → query `jarvis-kos` (`source_id: "omada"`) first; mark placeholder templates clearly as illustrative demo.
 
 ## CLI Entry

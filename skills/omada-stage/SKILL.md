@@ -9,13 +9,13 @@ description: >-
   Triggers: 产品动效, 官网动效, faux UI, hero 动画, 功能卡片, bento 动效, 光标演示, product stage.
 ---
 
-# Omada Stage (`omada-stage` · v4.1.0)
+# Omada Stage (`omada-stage` · v4.2.1)
 
 Build lightweight (~500 KB), zero-network looping faux-UI animations for product websites, launch hero sections, feature cards, and release notes.
 
 ## Ecosystem Handoff Rules
-- **Rendered MP4 launch/promo videos with VO & beat-synced music** → use `omada-reel` (`omada-promo-director`).
-- **Full interactive Controller v6.3 PRD prototypes** → use `omada-ui-kit`.
+- **Rendered MP4 launch/promo videos with VO & beat-synced music** → use `omada-reel` (`omada-promo-director`) *(local sibling studio repo — NOT exposed by `omada-design-system` Remote MCP)*.
+- **Full interactive Controller v6.3 PRD prototypes** → use `omada-ui-kit` *(local sibling skill/repo — NOT exposed by `omada-design-system` Remote MCP)*.
 - **Static architectural visuals** → use `omada-diagram`; **editable business flows** → use `omada-flow`.
 - **Real feature behavior & product claims** → verify in `jarvis-kos` (`source_id: "omada"`) first; mark illustrative counts clearly as Demo.
 

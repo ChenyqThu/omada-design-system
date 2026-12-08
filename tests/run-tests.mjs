@@ -372,6 +372,8 @@ test('omada-ds CLI: one entry dispatches every skill command from any cwd; skill
     const text = fs.readFileSync(path.join(ROOT, skill.path), 'utf8');
     assert.equal(/\/(?:Users|home)\/[^/\s]+\//.test(text), false, `${name} SKILL.md must not hardcode a home-directory path`);
     assert.equal(/node [^\n]*scripts\//.test(text), false, `${name} SKILL.md must call scripts through omada-ds`);
+    assert.ok(text.includes(`v${pkg.version}`), `${name} SKILL.md must match unified package version v${pkg.version}`);
+    assert.equal(/\bv4\.(?:0|1)\.\d+\b|\bv4\.2\.0\b/.test(text), false, `${name} SKILL.md contains stale v4.x version tag`);
   }
 
   for (const rel of ['plugin.json', '.claude-plugin/plugin.json']) {

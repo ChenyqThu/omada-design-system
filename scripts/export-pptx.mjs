@@ -310,12 +310,13 @@ export async function exportPptx(inputPath, outputPath) {
       // Add native editable text runs
       for (const t of slideData.texts) {
         const isMono = /mono|consolas|menlo|cascadia/i.test(t.fontFamily);
+        const hasCjk = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/.test(t.text);
         slide.addText(t.text, {
           x: pxToInX(t.rect.x),
           y: pxToInY(t.rect.y) - 0.02,
           w: Math.max(0.3, pxToInX(t.rect.w) + 0.12),
           h: Math.max(0.18, pxToInY(t.rect.h) + 0.06),
-          fontFace: isMono ? 'Menlo' : 'Manrope',
+          fontFace: isMono ? 'Menlo' : hasCjk ? 'PingFang SC' : 'Manrope',
           fontSize: pxToPt(t.fontSize),
           bold: t.fontWeight >= 600,
           color: cssColorToHex(t.color, '2B2B2B') || '2B2B2B',

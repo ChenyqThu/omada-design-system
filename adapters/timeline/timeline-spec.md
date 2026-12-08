@@ -1,4 +1,4 @@
-# Omada Smart Axis-Break Timeline Adapter (`v4.1.0`)
+# Omada Smart Axis-Break Timeline Adapter (`v4.2.1`)
 
 4-track Cost-Based Best-Fit version evolution timeline with non-linear **Smart Axis Breaks (`//`)**, **Perfect Zoom**, and live **Event Type & Tag legend filtering**. Zero external dependencies (~14 KB).
 

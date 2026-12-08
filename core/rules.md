@@ -1,10 +1,12 @@
-# Omada Design System v4.0.0 · Core Rules（禁则 + Token 契约 + 生态边界）
+# Omada Design System v4.2.1 · Core Rules（禁则 + Token 契约 + 生态边界）
 
-> 本仓库的共享设计真源。适用于 **Deck (PPT)、Flyer / Datasheet (A4)、Editorial Diagram (27 类静态图)、Dynamic Flow (AntV X6 业务流程图)、Narrative Brief (方案简报页)** 与 **Stage (Stageshow 官网动效)**。
+> 本仓库采用**统一单一版本号（v4.2.1）**管理 CLI、Remote MCP 与全部 6 个子 Skill；下文各章节标题中的 `v3.2.1` / `v3.4.0` / `v4.0.0` 仅标注该条规则边界引入的历史里程碑。
+>
+> 本仓库的共享设计真源。适用于 **Deck (PPT)、Flyer / Datasheet (A4)、Editorial Diagram (27 类静态图)、Dynamic Flow (AntV X6 业务流程图)、Benchmark (多级雷达图 + 智能断轴时间轴)、Narrative Brief (方案简报页)** 与 **Stage (Stageshow 官网动效)**。
 >
 > **生态边界（五柱矩阵分工）**：
-> - **Controller 产品 UI 原型 / PRD 控制台 Demo** → 使用 `omada-ui-kit`（`@chenyqthu/omada-ui-kit`）
-> - **成片宣传视频 / 语音配乐卡拍 / Remotion 电影运镜** → 使用 `omada-reel`（`omada-promo-director`）
+> - **Controller 产品 UI 原型 / PRD 控制台 Demo** → 使用 `omada-ui-kit`（`@chenyqthu/omada-ui-kit`；*本地独立仓库/Skill，当前尚未接入 Remote MCP；MCP 的 `omada_query_assets` 仅提供桥接的静态 SVG/PNG 图形资产，不等同于完整 React UI Kit*）
+> - **成片宣传视频 / 语音配乐卡拍 / Remotion 电影运镜** → 使用 `omada-reel`（`omada-promo-director`；*本地独立视频工厂仓库，当前尚未接入 Remote MCP；本 MCP 无法直接生成 MP4 视频*）
 > - **真实产品规格 / 硬件参数 / FAQ / 版本特性** → 优先查询 `jarvis-kos`（`source_id: "omada"`），禁止凭空编造数据
 
 ## 三条使用铁律

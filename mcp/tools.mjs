@@ -98,15 +98,15 @@ export const TOOLS = [
   {
     name: 'omada_get_spec',
     description:
-      'Read Omada Design System v4.2.0 specs, rules, tokens, skill guides, diagram recipes, deck L01-L11 layouts, or canonical sample templates on demand (progressive disclosure for remote agents such as Notion AI or Claude).',
+      'Read Omada Design System v4.2.1 specs, rules, tokens, skill guides, diagram recipes, deck L01-L11 layouts, v3.4.0 migration guide & capability boundaries (topic="migration"), or canonical sample templates on demand.',
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
       properties: {
         topic: {
           type: 'string',
-          enum: ['overview', 'rules', 'tokens', 'skill', 'diagram-types', 'deck-layouts', 'adapter-spec', 'sample'],
-          description: 'Which specification category to read.',
+          enum: ['overview', 'rules', 'tokens', 'skill', 'diagram-types', 'deck-layouts', 'adapter-spec', 'sample', 'migration'],
+          description: 'Which specification category to read. Use "migration" for legacy Notion Skill v3.4.0 -> v4.2.1 mapping and explicit omada-ui-kit / omada-reel boundaries.',
         },
         name: {
           type: 'string',
@@ -120,7 +120,7 @@ export const TOOLS = [
   {
     name: 'omada_query_assets',
     description:
-      'Search or retrieve official TP-Link Omada brand marks, hardware product photos, topology SVGs, client glyphs, and icons bridged from @chenyqthu/omada-ui-kit.',
+      'Search or retrieve 272 static official TP-Link Omada brand marks, hardware product photos, topology SVGs, client glyphs, and icons bridged from @chenyqthu/omada-ui-kit. Static visual assets ONLY — NOT the interactive React omada-ui-kit component library.',
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
@@ -162,6 +162,7 @@ export const TOOLS = [
         brand: { type: 'string', enum: ['omada', 'omada-pro', 'vigi', 'festa'], default: 'omada' },
         theme: { type: 'string', enum: ['light', 'dark'], default: 'light' },
         slug: { type: 'string', description: 'Optional filename prefix.' },
+        embedCjk: { type: 'boolean', default: false, description: 'Subset cached NotoSansSC WOFF if present on server.' },
         verifyRender: { type: 'boolean', default: true, description: 'Run Headless Chrome + axe WCAG 2.1 AA check.' },
         includeHtml: { type: 'boolean', default: false, description: 'Include raw HTML in response (large).' },
       },
@@ -183,6 +184,7 @@ export const TOOLS = [
         brand: { type: 'string', enum: ['omada', 'omada-pro', 'vigi', 'festa'], default: 'omada' },
         theme: { type: 'string', enum: ['light', 'dark'], default: 'light' },
         slug: { type: 'string' },
+        embedCjk: { type: 'boolean', default: false },
         verifyRender: { type: 'boolean', default: true },
         includeHtml: { type: 'boolean', default: false },
       },
@@ -203,6 +205,7 @@ export const TOOLS = [
         brand: { type: 'string', enum: ['omada', 'omada-pro', 'vigi', 'festa'], default: 'omada' },
         theme: { type: 'string', enum: ['light', 'dark'], default: 'light' },
         slug: { type: 'string' },
+        embedCjk: { type: 'boolean', default: false },
         verifyRender: { type: 'boolean', default: true },
         includeHtml: { type: 'boolean', default: false },
       },
@@ -236,7 +239,7 @@ export const TOOLS = [
   {
     name: 'omada_get_stage',
     description:
-      'List Omada Stageshow looping product UI motion stages (4 Omada gold + 72 indexed upstream) or fetch/build a hosted standalone preview URL for an Omada gold stage.',
+      'List Omada Stageshow looping product UI motion stages (4 Omada gold + 72 indexed upstream references) or serve a prebuilt standalone preview URL for one of the 4 Omada gold stages. Authoring custom JSX/TSX stages requires a local Vite/React checkout and cannot be compiled from raw TSX over this MCP. This tool does NOT render MP4 videos (use omada-reel when connected).',
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
@@ -270,7 +273,33 @@ export async function callTool(name, rawArgs = {}, ctx) {
       if (topic === 'overview') {
         const manifest = JSON.parse(safeReadRepoFile('manifest.json'));
         const samples = fs.readdirSync(path.join(ROOT, 'samples')).sort();
-        return jsonContent({ manifest, samples, tools: TOOLS.map((t) => t.name) });
+        return jsonContent({
+          manifest,
+          samples,
+          tools: TOOLS.map((t) => t.name),
+          capabilityBoundaries: {
+            providedByThisMcp: [
+              'Design rules, tokens, L01-L11 layouts, 27 diagram recipes, samples, and v3.4.0 migration guide (omada_get_spec)',
+              'Static bridged SVG/PNG brand, hardware, topology, and icon assets + offline SVG QR codes (omada_query_assets, omada_generate_qr)',
+              'Standalone HTML + Headless Chrome WCAG 2.1 AA gate + editable 16:9 .pptx & borderless A4 .pdf exports (omada_build_artifact)',
+              'AntV X6 interactive editable flows (omada_build_flow)',
+              'Multi-level drill-down capability radars & 4-track Smart Axis-Break version timelines (omada_build_radar, omada_build_timeline)',
+              '4 prebuilt Omada gold Stageshow web motion previews + 72 indexed upstream references (omada_get_stage; custom TSX authoring requires local Vite/React checkout)',
+            ],
+            bridgedStaticAssetsNote:
+              'omada_query_assets serves static SVG/PNG assets synced read-only from @chenyqthu/omada-ui-kit. It does NOT provide interactive React <S*> components or Controller UI prototypes.',
+            notConnectedInThisMcp: {
+              'omada-ui-kit':
+                'Recommended for interactive Controller v6.3+ PRD prototypes & React S* UI demos, but NOT connected as a Remote MCP yet (local repo/npm package only).',
+              'omada-reel':
+                'Recommended for rendered MP4 launch/promo videos, VO & beat-synced audio, but NOT connected as a Remote MCP yet. This MCP cannot generate MP4 videos.',
+            },
+            migrationDocTopic: 'Call omada_get_spec(topic="migration") for the full legacy Notion Skill v3.4.0 -> v4.2.1 mapping and future ui-kit / reel integration plans.',
+          },
+        });
+      }
+      if (topic === 'migration') {
+        return { content: [{ type: 'text', text: safeReadRepoFile('docs/MIGRATION-FROM-NOTION-V3.4.md') }] };
       }
       if (topic === 'rules') {
         return { content: [{ type: 'text', text: safeReadRepoFile('core/rules.md') }] };
@@ -344,6 +373,7 @@ export async function callTool(name, rawArgs = {}, ctx) {
         kicker: args.kicker,
         brand: args.brand || 'omada',
         theme: args.theme || 'light',
+        embedCjk: Boolean(args.embedCjk),
       });
       const filename = makeArtifactName(args.slug || args.title || 'radar', 'html');
       const outPath = path.join(artifactsDir, filename);
@@ -372,6 +402,7 @@ export async function callTool(name, rawArgs = {}, ctx) {
         kicker: args.kicker,
         brand: args.brand || 'omada',
         theme: args.theme || 'light',
+        embedCjk: Boolean(args.embedCjk),
       });
       const filename = makeArtifactName(args.slug || args.title || 'timeline', 'html');
       const outPath = path.join(artifactsDir, filename);
@@ -400,6 +431,7 @@ export async function callTool(name, rawArgs = {}, ctx) {
         subtitle: args.subtitle,
         brand: args.brand || 'omada',
         theme: args.theme || 'light',
+        embedCjk: Boolean(args.embedCjk),
       });
       const filename = makeArtifactName(args.slug || args.title || 'flow', 'html');
       const outPath = path.join(artifactsDir, filename);

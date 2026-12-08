@@ -1,8 +1,8 @@
-# Omada Stage Adapter v3.4.0
+# Omada Stage Adapter (`v4.2.1`)
 
 把 Stageshow 的舞台动效工艺接进 Omada：产品官网与发布页上的 faux UI 动画、hero 动画、功能卡片、bento 格、光标演示、系统故事。工艺规范、kit 与全部范例来自 `skills/stageshow/`（MIT，未修改快照）；Omada 只提供外观层（`look-omada.css`）、预览器、拍摄与单文件构建脚本，以及 Omada 金样例。
 
-静态图表仍走 `adapters/diagram/`，可编辑流程仍走 `adapters/flow/`，成片视频仍走 `adapters/video/`。
+静态图表仍走 `adapters/diagram/`，可编辑流程仍走 `adapters/flow/`，成片视频已统一归口至外部独立视频工厂 `omada-reel`（不在本仓库或本 MCP 范围内）。
 
 ## 规则归属
 

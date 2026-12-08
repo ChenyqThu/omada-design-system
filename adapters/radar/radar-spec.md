@@ -1,4 +1,4 @@
-# Omada Radar Adapter (`v4.1.0`)
+# Omada Radar Adapter (`v4.2.1`)
 
 Multi-level weighted capability benchmark radar (**L1 Overview ↔ L2 Sub-Dimension Radar ↔ L3 Micro-Leaf Evidence Table**) plus optional **Chronological Release Evolution (`timeSnapshots`)**. Zero external runtime dependencies (pure SVG + DOM, ~18 KB).
 

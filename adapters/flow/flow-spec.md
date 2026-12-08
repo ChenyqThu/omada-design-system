@@ -1,4 +1,4 @@
-# Omada Flow Adapter v3.2.1
+# Omada Flow Adapter (`v4.2.1`)
 
 用于需要拖拽、重连、场景切换或 JSON 编辑/导出的流程图。静态关系图优先选 `adapters/diagram/`。
 
