@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body { font-family: 'Manrope', 'Noto Sans SC', system-ui, sans-serif; }
+#example { width: 100%; min-height: 1px; }
+#example > .ss-fit { margin-inline: auto; }
+#example [role="alert"], [role="alert"] { padding: 24px; font-size: 13px; color: #C21F45; }
+.omd-stage-index { max-width: 960px; margin: 40px auto; padding: 0 24px; color: #1A1A1A; }
+.omd-stage-index h1 { font-size: 28px; margin: 0 0 8px; }
+.omd-stage-index h2 { font-size: 16px; margin: 28px 0 8px; }
+.omd-stage-index small { color: #6B6B6B; font-weight: 400; }
+.omd-stage-index ul { columns: 3; padding-left: 18px; font-size: 13px; line-height: 1.9; }
+.omd-stage-index a { color: #006A48; }

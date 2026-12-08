@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "title": "Omada Zero-Touch Provisioning & Loop Guard",
+    "activeFlowId": "ztp-onboarding",
+    "locale": "en",
+    "scenes": [
+      {
+        "id": "ztp-onboarding",
+        "title": "ZTP Branch Turn-Up",
+        "subtitle": "Unboxed devices self-register to Omada Central and pull site templates.",
+        "graph": {
+          "cells": [
+            {
+              "id": "n-ship",
+              "shape": "omada-card",
+              "x": 40,
+              "y": 110,
+              "width": 220,
+              "height": 96,
+              "data": { "type": "external", "title": "Hardware Unboxed", "subtitle": "Gateway + Switch + AP", "step": 1 }
+            },
+            {
+              "id": "n-cloud",
+              "shape": "omada-card",
+              "x": 340,
+              "y": 110,
+              "width": 230,
+              "height": 96,
+              "data": { "type": "core", "title": "Omada Central ZTP", "subtitle": "Serial & license validation", "step": 2 }
+            },
+            {
+              "id": "n-push",
+              "shape": "omada-card",
+              "x": 650,
+              "y": 110,
+              "width": 230,
+              "height": 96,
+              "data": { "type": "system", "title": "Template Sync", "subtitle": "VLAN 20, SSID & ACL push", "step": 3 }
+            },
+            {
+              "id": "n-live",
+              "shape": "omada-card",
+              "x": 960,
+              "y": 110,
+              "width": 210,
+              "height": 96,
+              "data": { "type": "outcome", "title": "Site Online", "subtitle": "Telemetry streaming", "step": 4 }
+            },
+            {
+              "id": "e-1",
+              "shape": "edge",
+              "source": { "cell": "n-ship" },
+              "target": { "cell": "n-cloud" },
+              "data": { "step": 1, "text": "TLS dial-home" }
+            },
+            {
+              "id": "e-2",
+              "shape": "edge",
+              "source": { "cell": "n-cloud" },
+              "target": { "cell": "n-push" },
+              "data": { "step": 2, "text": "Bind site profile" }
+            },
+            {
+              "id": "e-3",
+              "shape": "edge",
+              "source": { "cell": "n-push" },
+              "target": { "cell": "n-live" },
+              "data": { "step": 3, "text": "Verify health" }
+            }
+          ]
+        }
+      },
+      {
+        "id": "loop-auto-isolation",
+        "title": "Loop Auto-Isolation",
+        "subtitle": "Automatic port protection keeps core uplinks healthy during switch loops.",
+        "graph": {
+          "cells": [
+            {
+              "id": "l-detect",
+              "shape": "omada-card",
+              "x": 60,
+              "y": 110,
+              "width": 230,
+              "height": 96,
+              "data": { "type": "external", "title": "Port 14 Loop Frame", "subtitle": "SG3428XMP edge alert", "step": 1 }
+            },
+            {
+              "id": "l-isolate",
+              "shape": "omada-card",
+              "x": 380,
+              "y": 110,
+              "width": 230,
+              "height": 96,
+              "data": { "type": "core", "title": "Auto-Isolate Port", "subtitle": "Block broadcast storm <1s", "step": 2 }
+            },
+            {
+              "id": "l-notify",
+              "shape": "omada-card",
+              "x": 700,
+              "y": 110,
+              "width": 230,
+              "height": 96,
+              "data": { "type": "outcome", "title": "Uplink Preserved", "subtitle": "Alert pushed to NOC", "step": 3 }
+            },
+            {
+              "id": "le-1",
+              "shape": "edge",
+              "source": { "cell": "l-detect" },
+              "target": { "cell": "l-isolate" },
+              "data": { "step": 1, "text": "Loopback guard" }
+            },
+            {
+              "id": "le-2",
+              "shape": "edge",
+              "source": { "cell": "l-isolate" },
+              "target": { "cell": "l-notify" },
+              "data": { "step": 2, "text": "Emit webhook" }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

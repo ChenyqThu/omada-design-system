@@ -1,0 +1,31 @@
+{
+  "name": "omada-design-system",
+  "displayName": "Omada Design System",
+  "version": "4.1.0",
+  "description": "TP-Link Omada Brand Editorial & Visual Deliverable System: 27-type editorial diagrams, AntV X6 dynamic flows, 1920x1080 decks (.pptx), A4 flyers & datasheets (.pdf), Stageshow web motion, and multi-level radar + Smart Axis-Break version timelines.",
+  "logo": "core/assets/omada-o-mark.svg",
+  "suggestedPrompts": [
+    "Build a 1920x1080 Omada SDN executive slide deck and export an editable .pptx",
+    "Generate an interactive multi-level SDN capability radar and Smart Axis-Break release timeline",
+    "Create a 2-page A4 Wi-Fi 7 EAP hardware datasheet with offline QR code and borderless PDF"
+  ],
+  "author": {
+    "name": "Lucien Chen",
+    "url": "https://github.com/ChenyqThu"
+  },
+  "homepage": "https://github.com/ChenyqThu/omada-design-system",
+  "repository": "https://github.com/ChenyqThu/omada-design-system",
+  "license": "MIT",
+  "keywords": [
+    "omada",
+    "design-system",
+    "diagram",
+    "flow",
+    "deck",
+    "pptx",
+    "flyer",
+    "stageshow",
+    "radar",
+    "timeline"
+  ]
+}

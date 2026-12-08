@@ -1,0 +1,91 @@
+/* ============================================================================
+   Omada DS v3 · adapters/deck/deck.css   —  DECK / PPT 适配层（1920×1080）
+   ----------------------------------------------------------------------------
+   依赖 core（tokens/scale/theme/components）。本文件只加：
+     ① 页面三段式骨架（chrome/head/body/foot）  ② 版式 L01–L11
+     ③ deck 专属组件（v-card/hub-card/flow/arch/timeline/pri/cmp）
+   页面使用：<html data-format="deck"> + 每页 <section class="pg">。
+   ============================================================================ */
+
+.pg { box-sizing:border-box; position:relative; display:flex; flex-direction:column;
+  width:1920px; height:1080px; padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background:var(--paper); color:var(--text-1); font-family:var(--font-sans);
+  font-size:var(--type-body); line-height:var(--lh-body); overflow:hidden; }
+.pg * { box-sizing:border-box; }
+.pg-alt { background:var(--paper-alt); }
+.pg-ink { background:var(--ink); color:var(--on-ink-1); }
+.pg-ink .chrome,.pg-ink .foot { color:var(--on-ink-3); border-color:var(--on-ink-line); }
+.pg-ink .kicker { color:var(--brand-on-ink, #65D5AA); } .pg-ink .lead { color:var(--on-ink-2); }
+.pg-ink .stat .n, .pg-ink .kpi .n { color:var(--brand-on-ink, #65D5AA); }
+.pg-ink .card .c-num, .pg-ink .callout .callout-lbl { color:var(--brand-on-ink, #65D5AA); }
+.pg-ink .pri-1 { background:rgba(101,213,170,.16); color:var(--brand-on-ink, #65D5AA); }
+.pg-ink .card { background:transparent; border-color:var(--on-ink-line); }
+.pg-ink .card p { color:var(--on-ink-2); }
+.pg-ink .tbl th { border-bottom-color:var(--on-ink-line); color:var(--on-ink-3); }
+.pg-ink .tbl td { border-bottom-color:var(--on-ink-line); color:var(--on-ink-2); }
+
+.chrome { display:flex; justify-content:space-between; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--type-kicker); letter-spacing:.08em;
+  color:var(--text-3); border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:30px; }
+.corner-mark { width:34px; height:34px; background:var(--brand);
+  -webkit-mask:url('../../core/assets/omada-o-mark.svg') center/contain no-repeat;
+  mask:url('../../core/assets/omada-o-mark.svg') center/contain no-repeat;
+  animation:ods-spin 9s linear infinite; }
+@keyframes ods-spin { to { transform:rotate(360deg); } }
+
+.head { display:flex; flex-direction:column; gap:18px; margin-bottom:var(--gap-title); }
+.h-title { font-size:var(--type-title); font-weight:var(--fw-bold); line-height:var(--lh-tight); letter-spacing:var(--ls-tight); margin:0; }
+.h-hero  { font-size:var(--type-hero); font-weight:var(--fw-light); line-height:1.05; letter-spacing:var(--ls-tight); margin:0; }
+.h-hero strong { font-weight:var(--fw-bold); }
+.lead { font-size:var(--type-subtitle); font-weight:var(--fw-light); color:var(--text-2); margin:0; }
+
+.body { flex:1; min-height:0; display:flex; flex-direction:column; gap:var(--gap-item); }
+.body-center { justify-content:center; gap:40px; }
+
+.foot { position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:34px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:24px; color:var(--text-3); }
+.foot .wordmark { display:flex; align-items:center; gap:14px; }
+.foot .wordmark img { height:22px; display:block; }
+
+/* ---- 版式骨架 L03–L09 ---- */
+.stat-row { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:var(--gap-card); align-items:start; }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--gap-card); }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap-card); }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap-card); }
+.grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:var(--gap-card); }
+.grid-6 { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:var(--gap-card); }
+.grid-7-5 { display:grid; grid-template-columns:7fr 5fr; gap:56px; align-items:start; }
+.grid-6-6 { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+.duo { display:grid; grid-template-columns:1fr 1px 1fr; gap:0 56px; align-items:start; }
+.duo .vrule { width:1px; height:100%; background:var(--line); }
+.pg-ink .duo .vrule { background:var(--on-ink-line); }
+
+/* L06 时间线 */
+.timeline-h { position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding-top:56px; }
+.timeline-h::before { content:""; position:absolute; top:20px; left:0; right:0; height:1px; background:var(--line-strong); }
+.tl-node { position:relative; padding:0 28px 0 0; }
+.tl-node::before { content:""; position:absolute; top:-42px; left:0; width:12px; height:12px; background:var(--brand); border-radius:50%; }
+.tl-node.is-muted::before { background:var(--line-strong); }
+
+/* deck 专属组件 */
+.v-card { display:flex; flex-direction:column; gap:10px; height:100%; padding:18px 20px; border:1px solid var(--line); border-radius:var(--radius-l); background:var(--paper); }
+.v-ver { margin:0; font-size:var(--type-subtitle); font-weight:var(--fw-bold); letter-spacing:var(--ls-tight); }
+.v-core { margin:0; font-size:var(--type-small); color:var(--text-2); line-height:var(--lh-body); }
+.pri { display:inline-flex; align-items:center; font-family:var(--font-mono); font-size:var(--type-kicker); font-weight:var(--fw-semibold); letter-spacing:.06em; padding:6px 14px; border-radius:var(--radius-m); white-space:nowrap; }
+.pri-0 { background:var(--action-bg); color:var(--action-fg); } .pri-1 { background:var(--brand-tint); color:var(--link); }
+.pri-2 { background:transparent; border:1px solid var(--line-strong); color:var(--text-3); }
+.hub-card { position:relative; cursor:pointer; gap:14px; padding:24px 30px; transition:border-color var(--dur-1) var(--ease-out); }
+.hub-card:hover { border-color:var(--brand); }
+.hub-card h3 { font-size:34px; font-weight:var(--fw-bold); line-height:var(--lh-tight); letter-spacing:var(--ls-tight); margin:0; }
+.flow { display:flex; align-items:stretch; gap:0; flex:1; }
+.flow .node { flex:1; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:28px 24px; border:1px solid var(--line); border-radius:var(--radius-l); background:var(--paper); text-align:center; }
+.flow .node.is-brand { border-color:var(--brand); }
+.flow .node .nk { font-family:var(--font-mono); font-size:var(--type-kicker); letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); }
+.flow .node h4 { margin:0; font-size:var(--type-subtitle); font-weight:var(--fw-semibold); }
+.flow .conn { flex:none; width:56px; display:flex; align-items:center; justify-content:center; color:var(--line-strong); font-size:30px; }
+.dotfield { position:absolute; inset:0; background-color:var(--brand-faint);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='22' cy='22' r='2' fill='%23000'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='22' cy='22' r='2' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size:44px 44px; mask-size:44px 44px; -webkit-mask-repeat:repeat; mask-repeat:repeat;
+  pointer-events:none; }

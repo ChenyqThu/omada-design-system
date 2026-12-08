@@ -1,0 +1,96 @@
+/* ============================================================================
+   Omada Design System v3.4 · adapters/stage/look-omada.css
+   ----------------------------------------------------------------------------
+   Maps Omada tokens onto the Stageshow kit's --ss-* tokens (references/looks.md).
+   Use: <Stage className="look-omada" theme="light|dark" ...> or wrap any stage
+   in an element with .look-omada. Unlayered, so it wins over @layer stageshow.
+   Shadows, glass and blueprint keep Stageshow's own values (Stage Adapter
+   follows Stageshow craft rules; see stage-spec.md).
+   ============================================================================ */
+@import '../../core/fonts.css';
+@import '../../core/tokens.css';
+
+.look-omada .ss-stage,
+.ss-stage.look-omada {
+  /* surfaces */
+  --ss-canvas: var(--paper-app, #F7F7F7);
+  --ss-surface: var(--paper, #FFFFFF);
+  --ss-chrome: var(--paper, #FFFFFF);
+  --ss-well: var(--paper-alt, #F4F4F4);
+  --ss-raised: var(--paper, #FFFFFF);
+  /* lines */
+  --ss-line: var(--line, #E5E5E5);
+  --ss-line-faint: color-mix(in srgb, var(--line, #E5E5E5) 60%, transparent);
+  --ss-line-strong: var(--line-strong, #CCCCCC);
+  /* text */
+  --ss-text-strong: var(--ink, #1A1A1A);
+  --ss-text: var(--text-2, #636363);
+  --ss-text-faint: var(--text-disabled, #999999);
+  --ss-icon: var(--text-2, #636363);
+  --ss-icon-faint: var(--line-strong, #CCCCCC);
+  /* brand accent: Omada green */
+  --ss-accent: var(--brand, #00A870);
+  --ss-accent-2: var(--teal, #0A5A5A);
+  --ss-accent-soft: var(--brand-tint, rgba(0,168,112,.12));
+  --ss-accent-text: var(--link, #00704B);
+  /* status */
+  --ss-success: var(--ok, #00A870);
+  --ss-success-soft: rgba(0,168,112,.12);
+  --ss-success-text: #00704B;
+  --ss-danger: var(--danger, #EE385C);
+  --ss-danger-soft: rgba(238,56,92,.10);
+  --ss-danger-text: #C21F45;
+  --ss-warning: var(--warn, #FF8C27);
+  --ss-warning-soft: rgba(255,140,39,.14);
+  --ss-warning-text: #B35A00;
+  /* type */
+  --ss-font: 'Manrope', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --ss-mono: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+  /* shape: Omada radii 4 / 8 / 12 */
+  --ss-radius-sm: 4px;
+  --ss-radius-md: 4px;
+  --ss-radius-lg: 8px;
+  --ss-radius-window: 12px;
+  --ss-radius-pill: 999px;
+  /* density: Omada Controller field 32px, menu row 28px */
+  --ss-control: 32px;
+  --ss-row: 28px;
+  font-family: var(--ss-font);
+}
+
+.look-omada .ss-stage[data-theme='dark'],
+.ss-stage.look-omada[data-theme='dark'] {
+  --ss-canvas: #0F1011;
+  --ss-surface: #17181A;
+  --ss-chrome: #17181A;
+  --ss-well: #0C0D0E;
+  --ss-raised: #202225;
+  --ss-line: rgba(255,255,255,.10);
+  --ss-line-faint: rgba(255,255,255,.06);
+  --ss-line-strong: rgba(255,255,255,.22);
+  --ss-text-strong: #ECEDEE;
+  --ss-text: rgba(255,255,255,.66);
+  --ss-text-faint: rgba(255,255,255,.42);
+  --ss-icon: rgba(255,255,255,.66);
+  --ss-icon-faint: rgba(255,255,255,.22);
+  --ss-accent: #24C08A;
+  --ss-accent-soft: rgba(36,192,138,.18);
+  --ss-accent-text: #5CD6AA;
+  --ss-success: #24C08A;
+  --ss-success-soft: rgba(36,192,138,.16);
+  --ss-success-text: #5CD6AA;
+  --ss-danger: #F2506E;
+  --ss-danger-soft: rgba(242,80,110,.16);
+  --ss-danger-text: #F7869B;
+  --ss-warning: #FF9A44;
+  --ss-warning-soft: rgba(255,154,68,.18);
+  --ss-warning-text: #FFB97A;
+}
+
+/* Omada mark for product tiles: <span class="omd-stage-mark" /> */
+.look-omada .omd-stage-mark {
+  display: inline-block; width: 28px; height: 10px; flex: none;
+  background: var(--brand-logo, #00A870);
+  -webkit-mask: url('../../core/assets/omada-mark.svg') center / contain no-repeat;
+  mask: url('../../core/assets/omada-mark.svg') center / contain no-repeat;
+}

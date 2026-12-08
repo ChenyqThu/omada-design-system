@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "title": "Enterprise SDN Controller Capability Benchmark (DEMO)",
+  "subtitle": "Illustrative 3-vendor weighted benchmark (L1 → L2 → L3 evidence drill-down + 2024–2026 release trajectory). Replace DEMO scores with verified jarvis-kos evidence before customer distribution.",
+  "maxScore": 10,
+  "vendors": [
+    {
+      "id": "omada",
+      "name": "Omada Central v6.4",
+      "colorToken": "--chart-1",
+      "markerType": "circle",
+      "visible": true
+    },
+    {
+      "id": "vendor-u",
+      "name": "Vendor U v11.1",
+      "colorToken": "--chart-2",
+      "markerType": "diamond",
+      "visible": true
+    },
+    {
+      "id": "vendor-m",
+      "name": "Vendor M Cloud",
+      "colorToken": "--chart-3",
+      "markerType": "rect",
+      "visible": true
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d-prov",
+      "name": "Zero-Touch Provisioning",
+      "weight": 20,
+      "subDimensions": [
+        {
+          "id": "s-preconfig",
+          "name": "0-Device Pre-Config",
+          "weight": 40,
+          "scores": { "omada": 9.3, "vendor-u": 7.6, "vendor-m": 8.8 },
+          "leaves": [
+            {
+              "id": "l-pre-1",
+              "type": "CAP",
+              "name": "Offline site template & VLAN/ACL staging prior to hardware arrival",
+              "scores": { "omada": 9.5, "vendor-u": 7.2, "vendor-m": 9.0 },
+              "evidence": "DEMO · Full site template clone + serial pre-binding"
+            },
+            {
+              "id": "l-pre-2",
+              "type": "OPS",
+              "name": "Batch CSV serial import & automated port profile mapping",
+              "scores": { "omada": 9.1, "vendor-u": 8.0, "vendor-m": 8.6 },
+              "evidence": "DEMO · 200-device rollout completed under 6 min"
+            }
+          ]
+        },
+        {
+          "id": "s-template",
+          "name": "Multi-Site Templates",
+          "weight": 35,
+          "scores": { "omada": 9.0, "vendor-u": 7.8, "vendor-m": 9.2 },
+          "leaves": [
+            {
+              "id": "l-tpl-1",
+              "type": "CAP",
+              "name": "Variable override inheritance (org → region → site)",
+              "scores": { "omada": 9.0, "vendor-u": 7.5, "vendor-m": 9.4 },
+              "evidence": "DEMO · Partial override diff preview before push"
+            },
+            {
+              "id": "l-tpl-2",
+              "type": "OPS",
+              "name": "Drift detection & one-click template reconciliation",
+              "scores": { "omada": 9.0, "vendor-u": 8.1, "vendor-m": 9.0 },
+              "evidence": "DEMO · Scheduled nightly compliance sweep"
+            }
+          ]
+        },
+        {
+          "id": "s-firmware",
+          "name": "Rolling Firmware Guard",
+          "weight": 25,
+          "scores": { "omada": 8.7, "vendor-u": 8.4, "vendor-m": 8.9 }
+        }
+      ]
+    },
+    {
+      "id": "d-rf",
+      "name": "Wi-Fi 7 & AI RF Optimization",
+      "weight": 18,
+      "subDimensions": [
+        {
+          "id": "s-mlo",
+          "name": "Wi-Fi 7 MLO & 6 GHz AFC",
+          "weight": 40,
+          "scores": { "omada": 9.1, "vendor-u": 8.8, "vendor-m": 8.2 },
+          "leaves": [
+            {
+              "id": "l-mlo-1",
+              "type": "PERF",
+              "name": "Multi-Link Operation band steering under dense 6 GHz load",
+              "scores": { "omada": 9.2, "vendor-u": 8.9, "vendor-m": 8.0 },
+              "evidence": "DEMO · Lab 64-client MLO throughput retention"
+            },
+            {
+              "id": "l-mlo-2",
+              "type": "CAP",
+              "name": "Outdoor 6 GHz AFC standard-power coordination",
+              "scores": { "omada": 9.0, "vendor-u": 8.7, "vendor-m": 8.4 },
+              "evidence": "DEMO · Automated AFC geolocation sync"
+            }
+          ]
+        },
+        {
+          "id": "s-airf",
+          "name": "AI Channel & Power Tuning",
+          "weight": 35,
+          "scores": { "omada": 8.9, "vendor-u": 8.1, "vendor-m": 8.7 }
+        },
+        {
+          "id": "s-roam",
+          "name": "Fast Roaming & 802.11k/v/r",
+          "weight": 25,
+          "scores": { "omada": 8.8, "vendor-u": 8.5, "vendor-m": 8.8 }
+        }
+      ]
+    },
+    {
+      "id": "d-msp",
+      "name": "MSP & Multi-Tenant Operations",
+      "weight": 18,
+      "subDimensions": [
+        {
+          "id": "s-org",
+          "name": "Hierarchical Org & RBAC",
+          "weight": 40,
+          "scores": { "omada": 9.4, "vendor-u": 7.4, "vendor-m": 9.1 },
+          "leaves": [
+            {
+              "id": "l-org-1",
+              "type": "CAP",
+              "name": "3-tier MSP → Customer → Site role isolation & audit trail",
+              "scores": { "omada": 9.5, "vendor-u": 7.1, "vendor-m": 9.2 },
+              "evidence": "DEMO · Granular read/write/adopt RBAC presets"
+            },
+            {
+              "id": "l-org-2",
+              "type": "OPS",
+              "name": "White-label portal & scheduled executive SLA PDF reports",
+              "scores": { "omada": 9.3, "vendor-u": 7.7, "vendor-m": 9.0 },
+              "evidence": "DEMO · Custom domain + brand logo header"
+            }
+          ]
+        },
+        {
+          "id": "s-license",
+          "name": "License Pool Flexibility",
+          "weight": 35,
+          "scores": { "omada": 9.2, "vendor-u": 9.5, "vendor-m": 6.4 }
+        },
+        {
+          "id": "s-deploy",
+          "name": "Hybrid Cloud / On-Prem Choice",
+          "weight": 25,
+          "scores": { "omada": 9.5, "vendor-u": 8.8, "vendor-m": 5.2 }
+        }
+      ]
+    },
+    {
+      "id": "d-sec",
+      "name": "Security & Zero-Trust Policy",
+      "weight": 16,
+      "subDimensions": [
+        {
+          "id": "s-sdwan",
+          "name": "Auto IPsec & SD-WAN",
+          "weight": 40,
+          "scores": { "omada": 8.6, "vendor-u": 8.3, "vendor-m": 9.3 }
+        },
+        {
+          "id": "s-ids",
+          "name": "IDS/IPS & DPI App Control",
+          "weight": 35,
+          "scores": { "omada": 8.5, "vendor-u": 8.6, "vendor-m": 9.2 }
+        },
+        {
+          "id": "s-nac",
+          "name": "PPSK / 802.1X Dynamic VLAN",
+          "weight": 25,
+          "scores": { "omada": 9.1, "vendor-u": 8.4, "vendor-m": 8.9 }
+        }
+      ]
+    },
+    {
+      "id": "d-obs",
+      "name": "Observability & AI Triage",
+      "weight": 14,
+      "subDimensions": [
+        {
+          "id": "s-topo",
+          "name": "Live L2/L3 Topology & Loop Guard",
+          "weight": 40,
+          "scores": { "omada": 9.1, "vendor-u": 9.0, "vendor-m": 8.5 },
+          "leaves": [
+            {
+              "id": "l-topo-1",
+              "type": "OPS",
+              "name": "Sub-second STP loop isolation & affected-client blast radius",
+              "scores": { "omada": 9.2, "vendor-u": 8.8, "vendor-m": 8.4 },
+              "evidence": "DEMO · Interactive port-block diagnostic trace"
+            },
+            {
+              "id": "l-topo-2",
+              "type": "CAP",
+              "name": "Unified gateway + switch + AP + VIGI camera visual graph",
+              "scores": { "omada": 9.0, "vendor-u": 9.2, "vendor-m": 8.6 },
+              "evidence": "DEMO · Cross-domain Omada Central convergence"
+            }
+          ]
+        },
+        {
+          "id": "s-health",
+          "name": "Client Experience Scoring",
+          "weight": 35,
+          "scores": { "omada": 8.8, "vendor-u": 8.6, "vendor-m": 9.0 }
+        },
+        {
+          "id": "s-pcap",
+          "name": "Remote Packet Capture & Alerts",
+          "weight": 25,
+          "scores": { "omada": 8.6, "vendor-u": 8.2, "vendor-m": 8.9 }
+        }
+      ]
+    },
+    {
+      "id": "d-api",
+      "name": "Open API & TCO Economics",
+      "weight": 14,
+      "subDimensions": [
+        {
+          "id": "s-openapi",
+          "name": "OpenAPI Coverage & Webhooks",
+          "weight": 40,
+          "scores": { "omada": 9.0, "vendor-u": 7.5, "vendor-m": 9.4 }
+        },
+        {
+          "id": "s-tco",
+          "name": "5-Year Hardware + License TCO",
+          "weight": 35,
+          "scores": { "omada": 9.4, "vendor-u": 9.1, "vendor-m": 5.8 }
+        },
+        {
+          "id": "s-converge",
+          "name": "Network + Security Convergence",
+          "weight": 25,
+          "scores": { "omada": 9.0, "vendor-u": 9.2, "vendor-m": 8.4 }
+        }
+      ]
+    }
+  ],
+  "timeSnapshots": [
+    {
+      "label": "2024 · v5.15",
+      "scores": {
+        "s-preconfig": { "omada": 7.6, "vendor-u": 7.0, "vendor-m": 8.6 },
+        "s-template": { "omada": 7.4, "vendor-u": 7.2, "vendor-m": 9.0 },
+        "s-mlo": { "omada": 7.8, "vendor-u": 7.5, "vendor-m": 7.4 },
+        "s-airf": { "omada": 7.7, "vendor-u": 7.5, "vendor-m": 8.4 },
+        "s-org": { "omada": 8.1, "vendor-u": 6.8, "vendor-m": 8.9 },
+        "s-topo": { "omada": 8.0, "vendor-u": 8.4, "vendor-m": 8.3 },
+        "s-openapi": { "omada": 7.6, "vendor-u": 6.9, "vendor-m": 9.1 },
+        "s-converge": { "omada": 7.2, "vendor-u": 8.7, "vendor-m": 8.1 }
+      }
+    },
+    {
+      "label": "2025 · v6.2",
+      "scores": {
+        "s-preconfig": { "omada": 8.6, "vendor-u": 7.3, "vendor-m": 8.7 },
+        "s-template": { "omada": 8.4, "vendor-u": 7.5, "vendor-m": 9.1 },
+        "s-mlo": { "omada": 8.6, "vendor-u": 8.3, "vendor-m": 7.9 },
+        "s-airf": { "omada": 8.4, "vendor-u": 7.8, "vendor-m": 8.6 },
+        "s-org": { "omada": 8.9, "vendor-u": 7.1, "vendor-m": 9.0 },
+        "s-topo": { "omada": 8.7, "vendor-u": 8.8, "vendor-m": 8.4 },
+        "s-openapi": { "omada": 8.5, "vendor-u": 7.2, "vendor-m": 9.3 },
+        "s-converge": { "omada": 8.3, "vendor-u": 9.0, "vendor-m": 8.3 }
+      }
+    },
+    {
+      "label": "2026 · v6.4",
+      "scores": {}
+    }
+  ]
+}

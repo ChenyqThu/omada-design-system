@@ -1,0 +1,27 @@
+/* Omada Design System v3.2 · editorial diagram adapter
+   Static narrative diagrams. Dynamic editable graphs stay in adapters/flow. */
+.omd-diagram{min-width:0;width:100%;--diagram-w:1120px;--diagram-h:640px;--diagram-node:var(--paper);--diagram-group:var(--paper-alt);--diagram-line:var(--line-strong);--diagram-label:var(--text-2);border:1px solid var(--line);border-radius:var(--radius-l);background:var(--paper);color:var(--text-1);overflow:hidden}
+.omd-diagram-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--line)}
+.omd-diagram-head h3{margin:0;font-size:var(--type-h3);line-height:var(--lh-snug)}
+.omd-diagram-meta{font:var(--fw-semibold) var(--type-small)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.omd-diagram-stage{width:100%;max-width:100%;overflow:auto;padding:var(--space-4);scrollbar-gutter:stable both-edges}
+.omd-diagram-stage>svg{display:block;width:100%;height:auto;min-width:min(640px,100%);font-family:var(--font-sans);text-rendering:geometricPrecision}
+.omd-diagram svg[role="img"]:focus{outline:2px solid var(--brand);outline-offset:3px}
+.omd-diagram .d-group{fill:var(--diagram-group);stroke:var(--line);stroke-width:1}
+.omd-diagram .d-node{fill:var(--diagram-node);stroke:var(--diagram-line);stroke-width:1.2}
+.omd-diagram .d-node.is-focus{stroke:var(--brand);stroke-width:2.5}
+.omd-diagram .d-fill{fill:var(--brand)}
+.omd-diagram .d-tint{fill:var(--brand-tint)}
+.omd-diagram .d-link{fill:none;stroke:var(--text-3);stroke-width:1.5;marker-end:url(#arrow)}
+.omd-diagram .d-link.is-writeback{stroke:var(--brand);stroke-dasharray:6 5}
+.omd-diagram .d-title{font-size:var(--diagram-title);font-weight:var(--fw-semibold);fill:var(--text-1)}
+.omd-diagram .d-label{font-size:var(--diagram-label-size);font-weight:var(--fw-medium);fill:var(--text-2)}
+.omd-diagram .d-small{font-size:var(--diagram-small);font-weight:var(--fw-medium);fill:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
+.omd-diagram .d-onbrand{fill:var(--on-ink-1)}
+.omd-diagram-foot{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-5);border-top:1px solid var(--line);color:var(--text-3);font-size:var(--type-small)}
+.omd-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.omd-type{background:var(--paper);padding:var(--space-3);min-height:88px}.omd-type b{display:block;margin-bottom:var(--space-1)}.omd-type span{color:var(--text-2);font-size:var(--type-small)}
+[data-theme="dark"] .omd-diagram{--diagram-node:var(--paper-alt);--diagram-group:var(--paper-app)}
+@media(max-width:720px){.omd-diagram-head{display:block}.omd-diagram-meta{display:block;margin-top:var(--space-2)}.omd-diagram-stage{padding:var(--space-2)}.omd-diagram-stage>svg{min-width:620px}.omd-type-grid{grid-template-columns:1fr}.omd-diagram-foot{display:block}.omd-diagram-foot>*+*{margin-top:var(--space-1)}.foot{flex-wrap:wrap;gap:var(--space-2)}}
+@media print{.omd-diagram-stage{overflow:visible}.omd-diagram-stage>svg{min-width:0}.omd-diagram{break-inside:avoid}.omd-diagram-foot{color:var(--text-2)}}
+@media(prefers-reduced-motion:reduce){.omd-diagram *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

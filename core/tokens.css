@@ -1,0 +1,112 @@
+/* ============================================================================
+   Omada Design System v3 · core/tokens.css   —  TIER-0 共享土壤（所有 format 必加）
+   ----------------------------------------------------------------------------
+   这里只放「与输出形式无关」的令牌：品牌色 / 语义色 / 图表色 / 中性灰 /
+   字体族 / 圆角 / 阴影 / 动效。字号与间距的具体 px 不在这里——它们随
+   format 变化，由 core/scale.css 的 [data-format] 提供。
+   Foundation → Semantic 两层：组件只引 Semantic，主题切换零改动。
+   来源：v1 Omada Design System(notion) + 研发版 colors_and_type + deck-kit v2 沉淀。
+   ============================================================================ */
+
+:root {
+  /* ===== FOUNDATION · 品牌绿色阶 ===================================== */
+  --omada-green-50:  #E5F6EE;  --omada-green-100: #C2EAD6;  --omada-green-200: #8DD6B0;
+  --omada-green-300: #4BC68C;  --omada-green-400: #18B782;  --omada-green-500: #00A870;
+  --omada-green-600: #009765;  --omada-green-700: #008055;  --omada-green-800: #006A48;
+  --omada-green-900: #00543A;
+  --omada-teal-700:  #0A5A5A;  --omada-teal-600: #0A7171;  --omada-teal-500: #0E8C8C;
+
+  /* 扩展强调 / 图表原色（仅图表与分类标签，不作 chrome） */
+  --omada-lime:#A6EF00; --omada-blue:#0069CB; --omada-blue-light:#0088E3;
+  --omada-magenta:#F476FF; --omada-orange:#FF8C27; --omada-red:#EE385C;
+  --omada-yellow:#FFCB00; --omada-coral:#EF5533; --omada-purple:#585781;
+
+  /* 中性灰阶（暖灰） */
+  --grey-50:#F7F7F7; --grey-100:#F4F4F4; --grey-200:#ECECEC; --grey-300:#E7E9ED;
+  --grey-400:#CCCCCC; --grey-500:#999999; --grey-600:#636363; --grey-700:#4E5969;
+  --grey-800:#2B2B2B; --grey-900:#1D2529; --grey-950:#1A1A1A;
+
+  /* ===== SEMANTIC · 品牌/强调（可被 theme.css 的 data-accent 覆盖） ======= */
+  --brand:        var(--omada-green-500);
+  --brand-hover:  var(--omada-green-400);
+  --brand-press:  var(--omada-green-600);
+  --brand-tint:   rgba(0,168,112,.12);   /* 选中底 / 高亮底 */
+  --brand-faint:  rgba(0,168,112,.06);   /* 极淡层 / 点阵 */
+  --brand-line:   color-mix(in srgb, var(--brand) 30%, transparent);
+  --teal:         var(--omada-teal-700);
+
+  /* 语义色 + 10% soft 变体 */
+  --ok:#00A870;     --ok-soft:rgba(0,168,112,.10);
+  --info:#0069CB;   --info-soft:rgba(0,105,203,.10);
+  --warn:#FF8C27;   --warn-soft:rgba(255,140,39,.10);
+  --danger:#EE385C; --danger-soft:rgba(238,56,92,.10);
+
+  /* 图表 8 色序（绿优先 · 色弱友好）——数据序列一律引用，不写裸 hex */
+  --chart-1:#00A870; --chart-2:#0069CB; --chart-3:#FF8C27; --chart-4:#585781;
+  --chart-5:#FFCB00; --chart-6:#EE385C; --chart-7:#0E8C8C; --chart-8:#999999;
+  --chart-pos:var(--chart-1); --chart-alt:var(--chart-2);
+  --chart-grid:var(--line); --chart-axis:var(--text-3);
+
+  /* 纸面 / 墨色（浅色基线；theme.css 的 data-theme=dark 覆盖） */
+  --paper:#FFFFFF;      /* 主画布 / 容器 */
+  --paper-alt:#F4F4F4;  /* 交替底 / 次级表面 */
+  --paper-app:#F7F7F7;  /* 产品控制台画布 */
+  --ink:#1A1A1A;        /* 深底页背景 */
+  --ink-soft:#2B2B2B;
+  --text-1:#2B2B2B;     /* 主文本 Soft-Black */
+  --text-2:#636363;     /* 副文本 */
+  --text-3:#595959;     /* 可读说明（>=4.5:1 on paper & paper-alt）；禁用另用 --text-disabled */
+  --line:#E5E5E5;       /* 发丝边 */
+  --line-strong:#CCCCCC;
+  --link:var(--omada-green-800);
+
+  /* 深底页反白 */
+  --on-ink-1:#FFFFFF; --on-ink-2:rgba(255,255,255,.78);
+  --on-ink-3:rgba(255,255,255,.66); --on-ink-line:rgba(255,255,255,.18);
+  --brand-on-ink:#65D5AA;
+
+  /* ===== 字体族 ===== */
+  --font-sans:'Manrope','TP-Link Aktiv','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;
+  --font-mono:'Cascadia Code','SF Mono',ui-monospace,Menlo,Consolas,monospace;
+  --font-cn:'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+
+  /* 字重阶梯 / 行高 / 字距（与 format 无关） */
+  --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+  --lh-tight:1.0; --lh-snug:1.25; --lh-body:1.55; --lh-relaxed:1.65;
+  --ls-kicker:.18em; --ls-tight:-0.02em; --ls-normal:0;
+
+  /* ===== 圆角（Omada 克制：3 / 4 / 8 / 12 / 16 / pill） ===== */
+  --radius-xs:2px; --radius-s:3px; --radius-m:4px; --radius-l:8px;
+  --radius-xl:12px; --radius-2xl:16px; --radius-pill:999px;
+
+  /* ===== 阴影（仅浮层；theme.css 深色态覆盖） ===== */
+  --shadow-sm:0 4px 10px rgba(43,43,43,.10);            /* 菜单 / 轻浮层 */
+  --shadow-md:-4px 2px 24px rgba(43,43,43,.10);          /* 抽屉 */
+  --shadow-lg:0 2px 16px rgba(43,43,43,.14);            /* tooltip */
+  --shadow-pop:0 12px 32px rgba(43,43,43,.18),0 2px 8px rgba(43,43,43,.12); /* 下钻/浮卡 */
+
+  /* ===== 动效 ===== */
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+  --dur-1:120ms; --dur-2:180ms; --dur-3:240ms; --dur-enter:500ms; --breath:2s;
+}
+
+/* 禁则备忘（锁定，各 format 均适用）：
+   ─ 无渐变 / 无玻璃拟态(backdrop-filter) / 无 emoji / 无感叹号
+   ─ 分层只靠：发丝边 var(--line) + 底色差 paper/paper-alt/ink（+浮层用 shadow 令牌）
+   ─ 强调只用 var(--brand)；红橙仅作语义状态；数据序列用 var(--chart-*)
+   ─ 卡片/内容块不用阴影；所有颜色/字号/间距走 var()（SVG 内联坐标除外） */
+
+/* 3.2.1 role contract: brand identity is not the interaction accent. */
+:root{
+ --brand-logo:var(--omada-green-500);--action-bg:var(--omada-green-700);--action-hover:var(--omada-green-800);--action-press:var(--omada-green-900);--action-fg:#FFFFFF;
+ --text-disabled:#999999;--ok-ink:#006A48;--warn-ink:#854000;--danger-ink:#B71C3E;--info-ink:#005AA6;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+ --type-h3:var(--type-subtitle);--type-caption:var(--type-small);--measure-sub:62ch;--measure-narrow:46ch;
+ --target-min:44px;--mobile-gutter:20px;--mobile-hero-min:36px;--mobile-hero-max:48px;--mobile-title:28px;
+ --overlay-base:120;--overlay-step:10;--overlay-order:0;--overlay-scrim:rgba(26,26,26,.56);--focus-ring:var(--link);
+ --flip-h:200px;--modal-w:720px;--modal-wide:1040px;--modal-h:84vh;
+ --flow-h:460px;--flow-h-tall:640px;--flow-h-deck:720px;--flow-h-print:420px;
+ --diagram-title:16px;--diagram-label-size:14px;--diagram-small:12px;
+ --tree-cols:44px minmax(210px,1.55fr) minmax(150px,.9fr) 74px 104px 116px;
+}

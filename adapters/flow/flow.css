@@ -1,0 +1,64 @@
+/* ============================================================================
+   Omada DS v3 · adapters/flow/flow.css   —  Tier 2 适配层：AntV X6 动态流程图
+   ----------------------------------------------------------------------------
+   职责：给 X6 画布宿主（.flow-host）与工具条一层薄壳，颜色/字号全部走 core token。
+   图形本体由 X6 在 iframe 内渲染（自包含，零外链），本文件不干涉其内部样式。
+   用法：<div class="flow-host" data-flow-src="..." data-flow-seed="#seedId"></div>
+   ============================================================================ */
+
+.flow-host { position:relative; display:block; width:100%;
+  min-height:var(--flow-h, 460px); border:1px solid var(--line);
+  border-radius:var(--radius-l); background:var(--paper-alt); overflow:hidden; }
+.flow-host > iframe { display:block; width:100%; height:100%; min-height:inherit; border:0; background:var(--paper); }
+.flow-host.is-tall { --flow-h:640px; }
+.flow-host.is-flat { border-radius:0; border-left:0; border-right:0; }
+
+/* 加载 / 降级态：没有 JS 或加载失败时，宿主仍然是一个干净的占位卡 */
+.flow-host .flow-state { position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.6em; padding:1.4em; text-align:center; }
+.flow-host .flow-state .kicker { color:var(--text-3); }
+.flow-host .flow-state p { margin:0; max-width:40ch; font-size:var(--type-small); color:var(--text-2); }
+.flow-host.is-ready .flow-state { display:none; }
+
+/* 宿主头部：场景名 + 动作（全屏 / 弹窗 / 重置） */
+.flow-bar { display:flex; align-items:center; justify-content:space-between; gap:1em;
+  padding:.7em 1em; border:1px solid var(--line); border-bottom:0;
+  border-radius:var(--radius-l) var(--radius-l) 0 0; background:var(--paper); }
+.flow-bar + .flow-host { border-radius:0 0 var(--radius-l) var(--radius-l); }
+.flow-bar .flow-title { display:flex; align-items:baseline; gap:.6em; min-width:0; }
+.flow-bar .flow-title strong { font-size:var(--type-small); font-weight:var(--fw-semibold); color:var(--text-1); }
+.flow-bar .flow-title span { font-family:var(--font-mono); font-size:var(--type-kicker); color:var(--text-3); }
+.flow-bar .flow-acts { display:flex; align-items:center; gap:.5em; flex:none; }
+
+/* 弹窗内的流程图：充满弹窗体 */
+.omd-modal .flow-host { --flow-h:min(72vh, 720px); border-radius:var(--radius-m); }
+.omd-modal.is-full .flow-host { --flow-h:calc(100vh - 200px); }
+
+/* 打印 / deck：不依赖交互，高度固定以保证版式稳定 */
+:root[data-format="print"] .flow-host { --flow-h:420px; break-inside:avoid; }
+:root[data-format="deck"] .flow-host { --flow-h:720px; }
+
+/* ============================================================================
+   v3.1 · 画布优先：控制条与矮屏压缩
+   控制条本体用 core 的 .omd-subbar / .omd-tab / .omd-seg，这里只管版式关系。
+   ============================================================================ */
+.flow-wrap{display:flex;flex-direction:column;gap:10px;min-height:0}
+.flow-wrap .omd-subbar{margin:0}
+.flow-host{position:relative}
+.flow-host.is-fill{flex:1;min-height:0}
+.flow-host.is-fill .flow-frame{height:100%}
+.flow-frame{min-height:280px}
+.flow-keyhint{margin:8px 0 0;font-size:12px;color:var(--text-3)}
+.flow-keyhint button{font:inherit;color:var(--brand);background:transparent;border:0;padding:0;cursor:pointer}
+@media(max-height:760px){
+  .flow-host{--flow-h:min(64vh,520px)}
+}
+@media(max-height:660px){
+  .flow-keyhint{display:none}
+  .flow-host{--flow-h:min(70vh,440px)}
+}
+@media print{
+  .flow-wrap .omd-subbar,.flow-keyhint{display:none!important}
+}
+
+.flow-host.is-error .flow-frame{display:none}.flow-host .flow-state{background:var(--paper-alt);z-index:1}.flow-host.is-error .flow-state p{color:var(--danger-ink)}.flow-keyhint{font-size:var(--type-small)}.flow-keyhint button{color:var(--link)}.omd-modal .flow-host{--flow-h:420px}@media(max-width:600px){.flow-bar{flex-wrap:wrap}.flow-acts{flex-wrap:wrap}.omd-modal .flow-host{--flow-h:400px}}

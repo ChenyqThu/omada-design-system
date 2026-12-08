@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "count": 27,
+  "note": "consultant-2x2 is a quadrant variant, not an additional type",
+  "types": [
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "purposeZh": "系统组件与连接",
+      "triggers": "system architecture, components, services, connections",
+      "layout": "clustered regions with orthogonal connectors",
+      "nodeBudget": 12
+    },
+    {
+      "id": "flowchart",
+      "label": "Flowchart",
+      "purposeZh": "分支决策逻辑",
+      "triggers": "decision, branch, approval, yes/no",
+      "layout": "top-down path with explicit decision diamonds",
+      "nodeBudget": 14
+    },
+    {
+      "id": "sequence",
+      "label": "Sequence",
+      "purposeZh": "消息随时间流转",
+      "triggers": "request, response, API call, handoff over time",
+      "layout": "left-to-right actors with vertical lifelines",
+      "nodeBudget": 8
+    },
+    {
+      "id": "state",
+      "label": "State machine",
+      "purposeZh": "状态与转换",
+      "triggers": "state, transition, lifecycle, retry",
+      "layout": "state nodes with labelled transition edges",
+      "nodeBudget": 10
+    },
+    {
+      "id": "er",
+      "label": "ER / data model",
+      "purposeZh": "实体、字段与关系",
+      "triggers": "entity, table, schema, cardinality",
+      "layout": "entity tables with crow-foot relationship labels",
+      "nodeBudget": 8
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "purposeZh": "时间轴事件",
+      "triggers": "roadmap, milestones, history, phases",
+      "layout": "single axis with alternating event blocks",
+      "nodeBudget": 12
+    },
+    {
+      "id": "swimlane",
+      "label": "Swimlane",
+      "purposeZh": "跨角色流程",
+      "triggers": "cross-functional, owner, department, handoff",
+      "layout": "horizontal or vertical lanes with one main path",
+      "nodeBudget": 16
+    },
+    {
+      "id": "quadrant",
+      "label": "Quadrant / 2×2",
+      "purposeZh": "双轴定位与情景矩阵",
+      "triggers": "impact effort, priority, positioning, scenario matrix",
+      "layout": "two axes, named cells, direct labels",
+      "nodeBudget": 16
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "purposeZh": "包含层级",
+      "triggers": "containment, scope, domain, nested system",
+      "layout": "containers within containers; maximum three levels",
+      "nodeBudget": 12
+    },
+    {
+      "id": "tree",
+      "label": "Tree",
+      "purposeZh": "父子层级",
+      "triggers": "taxonomy, hierarchy, decomposition",
+      "layout": "rooted tree with balanced branches",
+      "nodeBudget": 18
+    },
+    {
+      "id": "org-chart",
+      "label": "Org chart",
+      "purposeZh": "组织、责任与汇报",
+      "triggers": "organization, ownership, reporting line",
+      "layout": "top-down ownership tree with role labels",
+      "nodeBudget": 18
+    },
+    {
+      "id": "venn",
+      "label": "Venn",
+      "purposeZh": "集合交集",
+      "triggers": "overlap, shared, exclusive, intersection",
+      "layout": "two or three circles with direct region labels",
+      "nodeBudget": 7
+    },
+    {
+      "id": "layers",
+      "label": "Layer stack",
+      "purposeZh": "分层抽象",
+      "triggers": "layers, stack, platform, maturity",
+      "layout": "stacked bands with one sentence each",
+      "nodeBudget": 8
+    },
+    {
+      "id": "pyramid",
+      "label": "Pyramid / funnel",
+      "purposeZh": "优先级或漏斗",
+      "triggers": "hierarchy, priority, funnel, narrowing",
+      "layout": "three to five centered tiers",
+      "nodeBudget": 5
+    },
+    {
+      "id": "radar",
+      "label": "Radar",
+      "purposeZh": "多维比较",
+      "triggers": "multi-axis comparison, capability profile",
+      "layout": "five to eight axes with direct legend",
+      "nodeBudget": 4
+    },
+    {
+      "id": "loop",
+      "label": "Loop / flywheel",
+      "purposeZh": "循环与反馈",
+      "triggers": "flywheel, feedback loop, iteration, memory hub",
+      "layout": "stations around a center hub; write-backs dashed",
+      "nodeBudget": 8
+    },
+    {
+      "id": "it-state",
+      "label": "IT current-state",
+      "purposeZh": "遗留系统与现代化目标态",
+      "triggers": "legacy, modernization, migration, current state",
+      "layout": "current/target zones separated by transition rail",
+      "nodeBudget": 14
+    },
+    {
+      "id": "high-level",
+      "label": "High-level system",
+      "purposeZh": "端到端系统全景",
+      "triggers": "executive architecture, end-to-end stack",
+      "layout": "few large clusters with a clear reading order",
+      "nodeBudget": 10
+    },
+    {
+      "id": "bar",
+      "label": "Bar chart",
+      "purposeZh": "分类数值比较",
+      "triggers": "ranking, category comparison, magnitude",
+      "layout": "sorted bars with direct values and source",
+      "nodeBudget": 12
+    },
+    {
+      "id": "line",
+      "label": "Line chart",
+      "purposeZh": "时间趋势",
+      "triggers": "trend over time, growth, decline",
+      "layout": "one to four lines with direct end labels",
+      "nodeBudget": 4
+    },
+    {
+      "id": "gantt",
+      "label": "Gantt",
+      "purposeZh": "任务与阶段计划",
+      "triggers": "schedule, workstreams, project phases",
+      "layout": "time grid with grouped workstream bars",
+      "nodeBudget": 14
+    },
+    {
+      "id": "scatter",
+      "label": "Scatter plot",
+      "purposeZh": "分布与相关性",
+      "triggers": "distribution, correlation, outliers",
+      "layout": "two quantitative axes with annotated outliers",
+      "nodeBudget": 40
+    },
+    {
+      "id": "process",
+      "label": "Process",
+      "purposeZh": "多角色顺序工作流",
+      "triggers": "workflow, operations, multi-actor process",
+      "layout": "numbered stages with actor bands",
+      "nodeBudget": 12
+    },
+    {
+      "id": "medallion",
+      "label": "Medallion",
+      "purposeZh": "多层数据存储",
+      "triggers": "bronze silver gold, data quality tiers",
+      "layout": "tiered storage bands with promotion rules",
+      "nodeBudget": 10
+    },
+    {
+      "id": "data-flow",
+      "label": "Data flow",
+      "purposeZh": "角色范围内的数据管道",
+      "triggers": "pipeline, transform, input output, data movement",
+      "layout": "sources to transformations to sinks",
+      "nodeBudget": 14
+    },
+    {
+      "id": "dp-integration",
+      "label": "DP integration",
+      "purposeZh": "数据平台集成",
+      "triggers": "sources core consumers, integration hub",
+      "layout": "sources → core → consumers with interface notes",
+      "nodeBudget": 14
+    },
+    {
+      "id": "dp-security-matrix",
+      "label": "DP security matrix",
+      "purposeZh": "角色权限矩阵",
+      "triggers": "access, roles, permissions, security matrix",
+      "layout": "resource rows × role columns with text + marks",
+      "nodeBudget": 30
+    }
+  ]
+}

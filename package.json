@@ -1,0 +1,69 @@
+{
+  "name": "@chenyqthu/omada-design-system",
+  "version": "4.1.0",
+  "description": "Omada Brand Editorial & Visual Deliverable System (Deck, Flyer/Datasheet, 27-Type Editorial Diagrams, AntV X6 Dynamic Flows, Stageshow Web Motion, Multi-Level Radar & Axis-Break Timeline Benchmarks) — standalone pure-Node multi-skill repository.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChenyqThu/omada-design-system.git"
+  },
+  "homepage": "https://github.com/ChenyqThu/omada-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/ChenyqThu/omada-design-system/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "core",
+    "adapters",
+    "skills",
+    "samples",
+    "docs",
+    "manifest.json",
+    "plugin.json",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "omada-ds": "bin/omada-ds.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/sync-tokens.mjs && node scripts/build-artifact.mjs --all-samples && node scripts/build-flow.mjs samples/flow-ztp-seed.json -o dist/flow-ztp.html --title \"Omada Zero-Touch Provisioning & Loop Guard\" --subtitle \"Two-scene editable workflow generated from pure JSON seed\" && node scripts/build-radar.mjs samples/radar-sdn-seed.json -o dist/radar-sdn.html && node scripts/build-timeline.mjs samples/timeline-evolution-seed.json -o dist/timeline-evolution.html && node adapters/stage/scripts/build_stage.mjs --all-omada",
+    "build:artifact": "node scripts/build-artifact.mjs",
+    "build:flow": "node scripts/build-flow.mjs",
+    "build:radar": "node scripts/build-radar.mjs",
+    "build:timeline": "node scripts/build-timeline.mjs",
+    "verify": "node scripts/verify-artifact.mjs",
+    "verify:render": "node scripts/verify-artifact.mjs --render",
+    "export:pptx": "node scripts/export-pptx.mjs",
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "qr": "node scripts/generate-qr.mjs",
+    "assets": "node scripts/query-assets.mjs",
+    "sync:uikit": "node scripts/sync-uikit-assets.mjs",
+    "check:tokens": "node scripts/sync-tokens.mjs --check && node scripts/check-token-bridge.mjs",
+    "check:stage": "node adapters/stage/scripts/build_stage_map.mjs --check",
+    "sync:local-skills": "node scripts/sync-local-skills.mjs",
+    "test": "node --test tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.2",
+    "css-tree": "^3.1.0",
+    "playwright-core": "^1.52.0",
+    "pptxgenjs": "^3.12.0",
+    "qrcode": "^1.5.4",
+    "subset-font": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}

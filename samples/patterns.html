@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh" data-format="web" data-theme="light" data-accent="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omada · v3.4.0 交互模式验收页</title>
+<link rel="stylesheet" href="../core/fonts.css">
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../core/scale.css">
+<link rel="stylesheet" href="../core/theme.css">
+<link rel="stylesheet" href="../core/components.css">
+<link rel="stylesheet" href="../adapters/html-demo/html-demo.css">
+</head>
+<body class="ods">
+
+  <header class="topbar">
+    <span class="brand-logo" role="img" aria-label="Omada"></span>
+    <nav aria-label="页面导航"><a href="#keys">Shortcuts</a><a href="#stepper">Stepper</a><a href="#tree">Fold table</a></nav><button class="omd-nav-toggle" type="button" aria-expanded="false" aria-label="展开导航" data-nav-toggle><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button>
+    <button class="btn btn-outline" type="button" data-keys aria-label="快捷键"><span class="key-label">快捷键</span> <kbd class="kbd">?</kbd></button>
+  </header>
+
+  <section class="sec" id="keys">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3.1 · BEHAVIOR</span>
+        <h2>快捷键注册表</h2>
+        <p class="sec-sub">页面把动作注册到 <code class="mono">Omada.keys.add()</code>，面板按分区自动生成；<kbd class="kbd">?</kbd> 随时开关，输入框内与浏览器组合键一律不抢。</p>
+      </div>
+      <div class="omd-subbar">
+        <div class="omd-tabs" role="tablist">
+          <button class="omd-tab is-on" type="button" role="tab"><kbd class="kbd">1</kbd><span>下单与激活</span></button>
+          <button class="omd-tab" type="button" role="tab"><kbd class="kbd">2</kbd><span>工单与履约</span></button>
+          <button class="omd-tab" type="button" role="tab"><kbd class="kbd">3</kbd><span>续费</span></button>
+        </div>
+        <div class="omd-seg" role="group" aria-label="Zoom">
+          <button type="button">−</button><button type="button">FIT</button><button type="button">+</button>
+        </div>
+        <button class="omd-tab" type="button" data-keys aria-label="快捷键"><span class="key-label">快捷键</span> <kbd class="kbd">?</kbd></button>
+      </div>
+      <p class="omd-keyhint">← → 切步骤　·　空格 播放　·　F 适应　·　<button type="button" data-keys>? 全部快捷键</button></p>
+
+      <div class="omd-note" data-clamp-toggle data-more="展开" data-less="收起" style="margin-top:18px">
+        <span class="omd-clamp"><b>RULE</b> 长条规则默认夹两行，点击整块展开。规则内容仍然在页面里，但不再吃掉画布或正文的垂直空间；打印时自动全展开，不丢信息。夹行行数走 <code class="mono">--clamp</code>，默认 2 行，窄高屏可降到 1 行。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stepper">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3.1 · COMPONENT</span>
+        <h2>步骤器与舞台</h2>
+        <p class="sec-sub">顶部步骤条、中间舞台、底部方向键与圆点。适合把一条业务链路拆成有序的几屏。</p>
+      </div>
+
+      <div class="omd-shell" data-stepper style="--steps:3">
+        <div class="omd-steps" role="tablist">
+          <button class="omd-step" type="button" role="tab" data-step="0"><span class="omd-no">01</span><span><b>SKU 模型</b><small>三种口径对比</small></span></button>
+          <button class="omd-step" type="button" role="tab" data-step="1"><span class="omd-no">02</span><span><b>下单</b><small>母行与子行</small></span></button>
+          <button class="omd-step" type="button" role="tab" data-step="2"><span class="omd-no">03</span><span><b>报价单</b><small>对外的一张纸</small></span></button>
+        </div>
+
+        <div class="omd-stage">
+          <div class="omd-slide" data-slide>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 01</span><h3>先定 SKU 口径</h3><p>SKU 数量与成本归集精度是一对矛盾：越少越快上线，越细成本越清楚。</p></div>
+              <span class="badge is-ok">DEMO DATA</span>
+            </div>
+            <div class="omd-proto">
+              <div class="omd-appbar"><b>PSI</b><span>Order System / Support Service SKU</span><span>demo</span></div>
+              <div class="omd-subtabs">
+                <button type="button" class="is-on">通用 4 SKU<em>MIN</em></button>
+                <button type="button">分级 8 SKU</button>
+                <button type="button">产品线 12 SKU</button>
+              </div>
+              <div style="padding:14px">
+                <div class="omd-note"><b>原型壳 .omd-proto</b>：在 demo 里假装一个产品界面，顶栏 + 二级 tab + 内容区，不需要写一次性样式。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="omd-slide" data-slide hidden>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 02</span><h3>母行给人看，子行给系统对账</h3><p>汇总行与拆分行用同一张表展示，点三角展开。</p></div>
+              <span class="badge is-info">DEMO DATA</span>
+            </div>
+            <div id="tree" class="omd-tree">
+              <div class="omd-trow is-head"><span></span><span>SKU / Description</span><span>Line type</span><span class="is-num">Qty</span><span class="is-num">Unit</span><span class="is-num">Total</span></div>
+              <div class="omd-trow is-parent">
+                <button class="omd-fold is-open" type="button" data-fold="BG-001" aria-expanded="true" aria-label="Toggle components"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="omd-cell"><b>BUNDLE-DEMO-01</b><small>Switch + 3Y Device Support · 演示数据</small></div>
+                <div>Bundle view</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div>
+              </div>
+              <div class="omd-trow is-child" data-child="BG-001"><span></span><div class="omd-cell"><code>DEVICE</code>硬件行</div><div>Hardware SKU</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div></div>
+              <div class="omd-trow is-child" data-child="BG-001"><span></span><div class="omd-cell"><code>SERVICE</code>服务行</div><div>Service SKU</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div></div>
+            </div>
+          </div>
+
+          <div class="omd-slide" data-slide hidden>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 03</span><h3>文件框</h3><p>深色抬头 + 两栏页脚，用于报价单 / 证书 / 交付单这类“一张纸”。</p></div>
+              <span class="badge">OUTPUT</span>
+            </div>
+            <div class="omd-doc">
+              <div class="omd-doc-head">
+                <div><span>QUOTATION</span><h3>Sample Customer · Building C</h3></div>
+                <div><b>Q-DEMO-0001</b><small>Valid 30 days<br>Omada Networks</small></div>
+              </div>
+              <div class="omd-doc-foot">
+                <div><p>演示用占位内容；无真实数据时不填写金额，只保留版式。</p></div>
+                <div><span>Total</span><b>—</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="omd-nav">
+          <button class="omd-arrow" type="button" data-step-prev aria-label="Previous">‹</button>
+          <div class="omd-dots"><button type="button" data-dot="0" class="is-on" aria-label="1"></button><button type="button" data-dot="1" aria-label="2"></button><button type="button" data-dot="2" aria-label="3"></button></div>
+          <span class="omd-page"><b data-step-page>1</b> / 3</span>
+          <button class="omd-arrow" type="button" data-step-next aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="wordmark" role="img" aria-label="Omada"></span>
+    <span>OMADA DESIGN SYSTEM v3.4.0 · keys · stepper · proto · fold table <span class="dot-live"></span></span>
+  </footer>
+
+<script src="../core/interactions.js"></script>
+<script>
+  var shell = document.querySelector('[data-stepper]');
+  Omada.keys.add([
+    { section: '步骤', label: '下一步 / 上一步', keys: ['ArrowRight', 'ArrowLeft'], hint: ['→', '←'],
+      run: function (k) { shell.__step.go(shell.__step.index() + (k === 'ArrowRight' ? 1 : -1)); } },
+    { section: '步骤', label: '第一步 / 最后一步', keys: ['Home', 'End'], hint: ['Home', 'End'],
+      run: function (k) { shell.__step.go(k === 'Home' ? 0 : shell.__step.total - 1); } },
+    { section: '步骤', label: '直接跳到第 N 步', keys: ['1', '2', '3'], hint: ['1', '2', '3'],
+      run: function (k) { shell.__step.go(Number(k) - 1); } }
+  ]);
+</script>
+</body>
+</html>

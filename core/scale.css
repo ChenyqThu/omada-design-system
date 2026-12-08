@@ -1,0 +1,72 @@
+/* ============================================================================
+   Omada Design System v3 · core/scale.css   —  每 format 一套尺度副本
+   ----------------------------------------------------------------------------
+   【v2 融合核心】v1 产品组件与 deck 组件本是“同一组件在不同尺度副本下”。
+   组件 CSS 只引用下面这些语义尺度令牌（--type-* / --pad-* / --gap-*），
+   具体 px 由本文件按 <html data-format> 供给。换一个 data-format，全体自动适配。
+     data-format="deck"  → 1920×1080 投影级（PPT / 现场）
+     data-format="web"   → 响应式网页（方案简报 / 交互文档）  ← 默认
+     data-format="print" → A4 印刷 / Flyer / Datasheet（794×1123 @96dpi）
+     data-format="ui"    → 轻量高密度尺度预留（Controller 产品 UI 优先使用 omada-ui-kit）
+   --type-scale 是统一缩放乘数，theme.css 的 data-fontscale 只改它。
+   ============================================================================ */
+
+:root { --type-scale: 1; }
+
+/* ---------- WEB（默认）---------- */
+:root, :root[data-format="web"] {
+  --type-hero:    calc(60px * var(--type-scale));
+  --type-title:   calc(36px * var(--type-scale));
+  --type-subtitle:calc(20px * var(--type-scale));
+  --type-body:    calc(16px * var(--type-scale));
+  --type-small:   calc(14px * var(--type-scale));
+  --type-kicker:  calc(13px * var(--type-scale));
+  --type-stat:    calc(56px * var(--type-scale));
+  --type-stat-md: calc(32px * var(--type-scale));
+  --pad-x-base:48px; --pad-top:40px; --pad-bottom:48px;
+  --gap-title-base:24px; --gap-item-base:20px; --gap-card-base:20px;
+}
+
+/* ---------- DECK · 1920×1080（瞶士式：越大越轻） ---------- */
+:root[data-format="deck"] {
+  --type-hero:    calc(96px  * var(--type-scale));
+  --type-title:   calc(56px  * var(--type-scale));
+  --type-subtitle:calc(36px  * var(--type-scale));
+  --type-body:    calc(26px  * var(--type-scale));
+  --type-small:   calc(24px  * var(--type-scale));
+  --type-kicker:  calc(24px  * var(--type-scale));
+  --type-stat:    calc(120px * var(--type-scale));
+  --type-stat-md: calc(72px  * var(--type-scale));
+  --pad-x-base:110px; --pad-top:52px; --pad-bottom:96px;
+  --gap-title-base:40px; --gap-item-base:28px; --gap-card-base:24px;
+}
+
+/* ---------- PRINT · A4 Flyer ---------- */
+:root[data-format="print"] {
+  --type-hero:    calc(46px  * var(--type-scale));
+  --type-title:   calc(27px  * var(--type-scale));
+  --type-subtitle:calc(16px  * var(--type-scale));
+  --type-body:    calc(12.5px* var(--type-scale));
+  --type-small:   calc(10.5px* var(--type-scale));
+  --type-kicker:  calc(11px  * var(--type-scale));
+  --type-stat:    calc(44px  * var(--type-scale));
+  --type-stat-md: calc(24px  * var(--type-scale));
+  --pad-x-base:48px; --pad-top:40px; --pad-bottom:40px;
+  --gap-title-base:16px; --gap-item-base:14px; --gap-card-base:14px;
+}
+
+/* ---------- UI · 产品控制台（14px 高密度） ---------- */
+:root[data-format="ui"] {
+  --type-hero:    calc(36px * var(--type-scale));
+  --type-title:   calc(28px * var(--type-scale));
+  --type-subtitle:calc(20px * var(--type-scale));
+  --type-body:    calc(14px * var(--type-scale));
+  --type-small:   calc(12px * var(--type-scale));
+  --type-kicker:  calc(12px * var(--type-scale));
+  --type-stat:    calc(40px * var(--type-scale));
+  --type-stat-md: calc(24px * var(--type-scale));
+  --pad-x-base:24px; --pad-top:20px; --pad-bottom:24px;
+  --gap-title-base:16px; --gap-item-base:12px; --gap-card-base:12px;
+}
+
+:root{--density-pad:1;--density-title:1;--density-item:1;--density-card:1;--pad-x:calc(var(--pad-x-base)*var(--density-pad));--gap-title:calc(var(--gap-title-base)*var(--density-title));--gap-item:calc(var(--gap-item-base)*var(--density-item));--gap-card:calc(var(--gap-card-base)*var(--density-card));}

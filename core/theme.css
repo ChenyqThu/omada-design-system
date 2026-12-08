@@ -1,0 +1,102 @@
+/* ============================================================================
+   Omada Design System v4.0.0 · core/theme.css   —  可切换层（选加）
+   ----------------------------------------------------------------------------
+   通过 <html data-*> 覆盖 tokens.css 的令牌值，得到：
+     data-brand     = omada | omada-pro | vigi | festa  多子品牌语义主题（推荐）
+     data-theme     = light | dark                      亮暗主题
+     data-accent    = green | teal | blue | indigo      兼容强调色
+     data-density   = compact | standard | loose        紧凑度
+     data-fontscale = small | standard | large          字号（近看/标准/投屏）
+     data-motion    = on | off                          入场动画
+   standard / omada / green / light 为基线，无需规则。与 format 正交。
+   ============================================================================ */
+
+/* ---- 字号缩放 ---- */
+:root[data-fontscale="small"] { --type-scale:.94; }
+:root[data-fontscale="large"] { --type-scale:1.08; }
+
+/* ---- 紧凑度（与 scale.css base × factor 分离，禁止自引用）---- */
+:root[data-density="compact"] { --density-pad:.78; --density-title:.7; --density-item:.72; --density-card:.75; }
+:root[data-density="loose"]   { --density-pad:1.16; --density-title:1.25; --density-item:1.2; --density-card:1.25; }
+
+/* ---- 兼容强调色（浅色态；green 为基线）---- */
+:root[data-accent="teal"]   { --brand:#0E8C8C; --brand-hover:#159E9E; --brand-press:#0B7A7A; --brand-tint:rgba(14,140,140,.12); --brand-faint:rgba(14,140,140,.06); --action-bg:#087575; --action-hover:#065F5F; --action-press:#044C4C; --action-fg:#FFFFFF; --link:#087575; }
+:root[data-accent="blue"]   { --brand:#2F6DE0; --brand-hover:#4881EC; --brand-press:#2A61C8; --brand-tint:rgba(47,109,224,.12); --brand-faint:rgba(47,109,224,.06); --action-bg:#2458BA; --action-hover:#194997; --action-press:#123A79; --action-fg:#FFFFFF; --link:#2458BA; }
+:root[data-accent="indigo"] { --brand:#6D5AE0; --brand-hover:#8171EC; --brand-press:#5E4CC8; --brand-tint:rgba(109,90,224,.12); --brand-faint:rgba(109,90,224,.06); --action-bg:#5946BD; --action-hover:#493898; --action-press:#3A2C79; --action-fg:#FFFFFF; --link:#5946BD; }
+
+/* ---- v4.0 多子品牌语义主题（浅色态；所有 action / link >= 4.5:1 WCAG AA）---- */
+:root[data-brand="omada"] {
+  --brand:#00A870; --brand-hover:#18B782; --brand-press:#009765; --brand-logo:#00A870;
+  --brand-tint:rgba(0,168,112,.12); --brand-faint:rgba(0,168,112,.06);
+  --action-bg:#008055; --action-hover:#006A48; --action-press:#00543A; --action-fg:#FFFFFF;
+  --link:#006A48; --brand-on-ink:#65D5AA;
+}
+:root[data-brand="omada-pro"] {
+  --brand:#0A7171; --brand-hover:#0E8C8C; --brand-press:#0A5A5A; --brand-logo:#0A7171;
+  --brand-tint:rgba(10,113,113,.12); --brand-faint:rgba(10,113,113,.06);
+  --action-bg:#086666; --action-hover:#065252; --action-press:#043F3F; --action-fg:#FFFFFF;
+  --link:#065F5F; --brand-on-ink:#6AE0D4;
+}
+:root[data-brand="vigi"] {
+  --brand:#0069CB; --brand-hover:#0088E3; --brand-press:#0052A3; --brand-logo:#0069CB;
+  --brand-tint:rgba(0,105,203,.12); --brand-faint:rgba(0,105,203,.06);
+  --action-bg:#005BB5; --action-hover:#004994; --action-press:#003873; --action-fg:#FFFFFF;
+  --link:#0052A3; --brand-on-ink:#8AB4F8;
+}
+:root[data-brand="festa"] {
+  --brand:#4F46E5; --brand-hover:#6366F1; --brand-press:#4338CA; --brand-logo:#4F46E5;
+  --brand-tint:rgba(79,70,229,.12); --brand-faint:rgba(79,70,229,.06);
+  --action-bg:#4338CA; --action-hover:#3730A3; --action-press:#312E81; --action-fg:#FFFFFF;
+  --link:#3730A3; --brand-on-ink:#B8AEFA;
+}
+
+/* ================= 深色主题 ================= */
+:root[data-theme="dark"] {
+  --paper:#17181A; --paper-alt:#202225; --paper-app:#0F1011; --ink:#0C0D0E; --ink-soft:#E8E9EA;
+  --text-1:#ECEDEE; --text-2:rgba(255,255,255,.72); --text-3:#A8AEAC; --text-disabled:#737A77;
+  --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.22);
+  --on-ink-1:#FFFFFF; --on-ink-2:rgba(255,255,255,.78); --on-ink-3:rgba(255,255,255,.66); --on-ink-line:rgba(255,255,255,.16);
+  --brand:#24C08A; --brand-hover:#33CE98; --brand-press:#1FAE7D; --brand-tint:rgba(36,192,138,.18); --brand-faint:rgba(36,192,138,.10);
+  --action-bg:var(--brand); --action-hover:var(--brand-hover); --action-press:var(--brand-press); --action-fg:#101914; --link:var(--brand);
+  --ok:#24C08A; --warn:#FF9A44; --danger:#F2506E; --info:#4C9BE8;
+  --ok-ink:#65D5AA; --warn-ink:#FFC087; --danger-ink:#FF91A5; --info-ink:#91C8FA;
+  --chart-1:#24C08A; --chart-2:#4C9BE8; --chart-3:#FFA24D; --chart-4:#8E8CC0;
+  --chart-5:#FFD84D; --chart-6:#F2506E; --chart-7:#22B3B3; --chart-8:rgba(255,255,255,.62);
+  --shadow-sm:0 4px 10px rgba(0,0,0,.5); --shadow-md:-4px 2px 24px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 16px rgba(0,0,0,.55); --shadow-pop:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);
+}
+:root[data-theme="dark"][data-accent="teal"]   { --brand:#58D5CD; --brand-hover:#80E6DF; --brand-press:#41BFB7; --brand-tint:rgba(88,213,205,.18); --brand-faint:rgba(88,213,205,.10); --action-bg:#58D5CD; --action-fg:#0C1817; --link:#80E6DF; }
+:root[data-theme="dark"][data-accent="blue"]   { --brand:#79ADFF; --brand-hover:#98BFFF; --brand-press:#6392DC; --brand-tint:rgba(121,173,255,.18); --brand-faint:rgba(121,173,255,.10); --action-bg:#79ADFF; --action-fg:#0D1624; --link:#98BFFF; }
+:root[data-theme="dark"][data-accent="indigo"] { --brand:#B3A0FF; --brand-hover:#C8BAFF; --brand-press:#9A88E0; --brand-tint:rgba(179,160,255,.18); --brand-faint:rgba(179,160,255,.10); --action-bg:#B3A0FF; --action-fg:#131124; --link:#C8BAFF; }
+
+/* ---- v4.0 多子品牌深色态 ---- */
+:root[data-theme="dark"][data-brand="omada"] {
+  --brand:#24C08A; --brand-hover:#33CE98; --brand-press:#1FAE7D; --brand-logo:#24C08A;
+  --brand-tint:rgba(36,192,138,.18); --brand-faint:rgba(36,192,138,.10);
+  --action-bg:#24C08A; --action-hover:#33CE98; --action-press:#1FAE7D; --action-fg:#101914;
+  --link:#65D5AA;
+}
+:root[data-theme="dark"][data-brand="omada-pro"] {
+  --brand:#38C6B8; --brand-hover:#5AD6CA; --brand-press:#26ADA0; --brand-logo:#38C6B8;
+  --brand-tint:rgba(56,198,184,.18); --brand-faint:rgba(56,198,184,.10);
+  --action-bg:#38C6B8; --action-hover:#5AD6CA; --action-press:#26ADA0; --action-fg:#0C1817;
+  --link:#6AE0D4;
+}
+:root[data-theme="dark"][data-brand="vigi"] {
+  --brand:#5E97F0; --brand-hover:#7AAAF5; --brand-press:#4881DC; --brand-logo:#5E97F0;
+  --brand-tint:rgba(94,151,240,.18); --brand-faint:rgba(94,151,240,.10);
+  --action-bg:#5E97F0; --action-hover:#7AAAF5; --action-press:#4881DC; --action-fg:#0D1624;
+  --link:#8AB4F8;
+}
+:root[data-theme="dark"][data-brand="festa"] {
+  --brand:#9182F0; --brand-hover:#A89BF5; --brand-press:#7C6CE0; --brand-logo:#9182F0;
+  --brand-tint:rgba(145,130,240,.18); --brand-faint:rgba(145,130,240,.10);
+  --action-bg:#9182F0; --action-hover:#A89BF5; --action-press:#7C6CE0; --action-fg:#131124;
+  --link:#B8AEFA;
+}
+
+/* 入场动画开关 */
+:root[data-motion="off"] [data-anim],
+:root[data-motion="off"] .dot-live,
+:root[data-motion="off"] .corner-mark { animation:none !important; }
+@media (prefers-reduced-motion: reduce) { .dot-live,.corner-mark { animation:none; } }

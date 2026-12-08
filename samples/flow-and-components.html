@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh" data-format="web" data-theme="light" data-accent="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omada · v3.4.0 组件验收页</title>
+<link rel="stylesheet" href="../core/fonts.css">
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../core/scale.css">
+<link rel="stylesheet" href="../core/theme.css">
+<link rel="stylesheet" href="../core/components.css">
+<link rel="stylesheet" href="../adapters/html-demo/html-demo.css">
+<link rel="stylesheet" href="../adapters/flow/flow.css">
+</head>
+<body class="ods">
+
+  <header class="topbar">
+    <span class="brand-logo" role="img" aria-label="Omada"></span>
+    <nav aria-label="页面导航"><a href="#flip">Flip matrix</a><a href="#modal">Modal</a><a href="#flow">X6 flow</a><a href="patterns.html">Patterns</a></nav><button class="omd-nav-toggle" type="button" aria-expanded="false" aria-label="展开导航" data-nav-toggle><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button>
+    <button class="btn btn-outline" type="button" data-modal-open="#specModal">看 spec</button>
+  </header>
+
+  <section class="sec" id="flip">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3 · COMPONENT</span>
+        <h2>翻转卡片矩阵</h2>
+        <p class="sec-sub">默认点击翻转，<code class="mono">data-flip="hover"</code> 改悬停；键盘可达，降动效偏好下自动降为渐隐；打印时正反面平铺。</p>
+      </div>
+      <div class="flipgrid is-4" style="--flip-h:190px">
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face"><span class="c-num">01</span><span class="flip-title">点击翻转</span><p>默认模式。正面放结论，背面放依据。</p><span class="flip-foot"><span class="flip-hint">翻转</span></span></span>
+          <span class="flip-face is-back"><span class="kicker">BACK</span><p>背面与正面同宽同高，不会抹到容器外。</p><span class="flip-foot"><span>MODE · click</span></span></span>
+        </span></button>
+        <button class="flipcard" type="button" data-flip="hover"><span class="flip-inner">
+          <span class="flip-face"><span class="c-num">02</span><span class="flip-title">悬停翻转</span><p>适合展厅屏 / 读为主的页面。</p><span class="flip-foot"><span class="flip-hint">悬停</span></span></span>
+          <span class="flip-face is-back"><span class="kicker">BACK</span><p>获得焦点时同样翻转，键盘用户不丢信息。</p><span class="flip-foot"><span>MODE · hover</span></span></span>
+        </span></button>
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face"><span class="c-num">03</span><span class="flip-title">能开弹窗</span><p>背面可挂一个按钮，直接拉详情。</p><span class="flip-foot"><span class="flip-hint">翻转</span></span></span>
+          <span class="flip-face is-back"><span class="kicker">BACK</span><p>卡片内的按钮不会误触翻转。</p><span class="flip-foot"><button class="btn btn-text" type="button" data-modal-open="#specModal">打开详情</button></span></span>
+        </span></button>
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face"><span class="c-num">04</span><span class="flip-title">四列矩阵</span><p><code class="mono">.flipgrid.is-4</code>，窄屏自动堆单列。</p><span class="flip-foot"><span class="flip-hint">翻转</span></span></span>
+          <span class="flip-face is-back"><span class="kicker">BACK</span><p>列数走 <code class="mono">--flip-cols</code>，高度走 <code class="mono">--flip-h</code>。</p><span class="flip-foot"><span>GRID · 4 cols</span></span></span>
+        </span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tile-ink" id="modal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3 · COMPONENT</span>
+        <h2 style="color:var(--on-ink-1)">弹窗</h2>
+        <p class="sec-sub">三段结构（head / body / foot），ESC 与背景关闭，焦点循环与归还，滚动锁定；能直接装一张 X6 流程图。</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn btn-primary" type="button" data-modal-open="#specModal">标准弹窗</button>
+        <button class="btn btn-outline" type="button" data-modal-open="#flowModal">带流程图的宽弹窗</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3 · ANTV X6</span>
+        <h2>动态流程图</h2>
+        <p class="sec-sub">宿主 <code class="mono">.flow-host</code> + <code class="mono">omada-flow.js</code>，一份 JSON spec 驱动多场景图形。</p>
+      </div>
+      <div class="flow-bar">
+        <span class="flow-title"><strong>Flow renderer</strong><span>x6-flow-studio.html</span></span>
+        <span class="flow-acts"><button class="btn btn-text" type="button" data-keys aria-label="快捷键"><span class="key-label">快捷键</span> <kbd class="kbd">?</kbd></button><button class="btn btn-secondary" type="button" data-modal-open="#flowModal">弹窗放大</button></span>
+      </div>
+      <div class="flow-wrap">
+        <div class="flow-host is-tall" id="mainFlow" data-flow-src="../adapters/flow/x6-flow-studio.html" data-flow-auto></div>
+        <p class="flow-keyhint">← → 步骤　·　空格 播放　·　F 适应　·　E 编辑　·　T 改文字　·　<button type="button" data-keys>? 全部快捷键</button></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="wordmark" role="img" aria-label="Omada"></span>
+    <span>OMADA DESIGN SYSTEM v3.4.0 · flip · modal · x6 flow · keys <span class="dot-live"></span></span>
+  </footer>
+
+  <div class="omd-overlay" id="specModal">
+    <div class="omd-modal">
+      <div class="omd-head">
+        <div class="omd-titles"><h3>弹窗·标准尺寸</h3><span class="omd-meta">720px · ESC 关闭</span></div>
+        <button class="omd-close" type="button" data-modal-close aria-label="Close">×</button>
+      </div>
+      <div class="omd-body">
+        <p>弹窗体内可以直接用 core 组件：表格、卡片、数据条、callout，不需要额外样式。</p>
+        <table class="tbl">
+          <thead><tr><th>Token</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--modal-w</td><td>宽度，默认 720px</td></tr>
+            <tr><td class="mono">--modal-h</td><td>最大高，默认 84vh</td></tr>
+            <tr><td class="mono">--flow-h</td><td>弹窗内流程图高度</td></tr>
+          </tbody>
+        </table>
+        <div class="alert is-ok">焦点会在弹窗内循环，关闭后归还给触发按钮。</div>
+      </div>
+      <div class="omd-foot"><button class="btn btn-secondary" type="button" data-modal-close>关闭</button><button class="btn btn-primary" type="button">确认</button></div>
+    </div>
+  </div>
+
+  <div class="omd-overlay" id="flowModal">
+    <div class="omd-modal is-wide">
+      <div class="omd-head">
+        <div class="omd-titles"><h3>流程图 · 宽弹窗</h3><span class="omd-meta">延迟挂载 · X6</span></div>
+        <button class="omd-close" type="button" data-modal-close aria-label="Close">×</button>
+      </div>
+      <div class="omd-body">
+        <div class="flow-host" data-flow-src="../adapters/flow/x6-flow-studio.html"></div>
+      </div>
+      <div class="omd-foot"><button class="btn btn-secondary" type="button" data-modal-close>关闭</button></div>
+    </div>
+  </div>
+
+<script src="../core/interactions.js"></script>
+<script src="../adapters/flow/omada-flow.js"></script>
+<script>
+  /* 画布快捷键：一行注册，宿主与 iframe 内部按键走同一张表 */
+  var host = document.getElementById('mainFlow');
+  Omada.flow.keys(host, { scenes: [
+    { id: 0, title: '下单与激活' }, { id: 1, title: '工单与履约' }, { id: 2, title: '续费' }
+  ] });
+  document.addEventListener('omada:flow-toast', function (e) {
+    var el = document.createElement('div');
+    el.className = 'alert is-warn';
+    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80';
+    el.textContent = e.detail.zh;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2200);
+  });
+</script>
+</body>
+</html>

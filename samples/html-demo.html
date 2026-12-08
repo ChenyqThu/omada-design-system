@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh" data-format="web" data-theme="light" data-accent="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omada · HTML Demo · v3.4.0</title>
+<link rel="stylesheet" href="../core/fonts.css">
+<link rel="stylesheet" href="../core/tokens.css">
+<link rel="stylesheet" href="../core/scale.css">
+<link rel="stylesheet" href="../core/theme.css">
+<link rel="stylesheet" href="../core/components.css">
+<link rel="stylesheet" href="../adapters/html-demo/html-demo.css">
+<link rel="stylesheet" href="../adapters/flow/flow.css">
+</head>
+<body class="ods">
+
+  <header class="topbar">
+    <span class="brand-mark" role="img" aria-label="Omada"></span>
+    <nav aria-label="页面导航">
+      <a href="#why">Cloud</a><a href="#flow">Flow</a><a href="#matrix">Omada Pro</a><a href="#steps">Rollout</a>
+    </nav><button class="omd-nav-toggle" type="button" aria-expanded="false" aria-label="展开导航" data-nav-toggle><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button>
+    <button class="btn btn-text" type="button" data-keys aria-label="快捷键"><span class="key-label">快捷键</span> <kbd class="kbd">?</kbd></button>
+    <a class="btn btn-primary" href="#">Start free</a>
+  </header>
+
+  <section class="sec">
+    <div class="wrap hero">
+      <div>
+        <span class="kicker">CLOUD-MANAGED NETWORKING</span>
+        <h1>One platform for<br><strong>every site you run.</strong></h1>
+        <p class="sec-lead">Provision, monitor and troubleshoot switches, gateways and access points across all your sites — from a single dense console built for network admins.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#">Open console</a>
+          <button class="btn btn-outline" type="button" data-modal-open="#demoModal">View service flow</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div style="width:86%">
+          <div class="card" style="gap:1.1em">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <span style="font-weight:var(--fw-semibold)">Site Health</span>
+              <span class="tag tag-ok">DEMO · 98.6%</span>
+            </div>
+            <div class="stat stat-md"><span class="n">1,284<small>devices</small></span><span class="l">across 32 sites</span></div>
+            <div class="databar" style="--bar-label:5em;--bar-val:3.4em"><span>Gateways</span><span class="track"><i style="--w:92%"></i></span><span class="val">92%</span></div>
+            <div class="databar" style="--bar-label:5em;--bar-val:3.4em"><span>Switches</span><span class="track"><i style="--w:88%"></i></span><span class="val">88%</span></div>
+            <div class="databar is-danger" style="--bar-label:5em;--bar-val:3.4em"><span>APs</span><span class="track"><i style="--w:64%"></i></span><span class="val">64%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 翻转卡片矩阵：正面结论，背面依据 -->
+  <section class="sec tile-alt" id="matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">WHY OMADA</span>
+        <h2>Built for the way admins actually work</h2>
+        <p class="sec-sub">副标题不再拉满容器——按 62ch 测量宽收窄，标题仍然满宽左对齐。卡片可点击翻转，背面放投影不下的细节。</p>
+      </div>
+      <div class="flipgrid">
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face">
+            <span class="c-num">01</span>
+            <span class="flip-title">Single pane</span>
+            <p>Every site, device and client in one dense view. No tab-hopping, no context loss.</p>
+            <span class="flip-foot"><span class="flip-hint">翻转看依据</span></span>
+          </span>
+          <span class="flip-face is-back">
+            <span class="kicker">EVIDENCE</span>
+            <ul>
+              <li>32 个站点单页列表，切站点 0 跳转</li>
+              <li>告警 → 客户终端三级下钻保持在同一上下文</li>
+            </ul>
+            <span class="flip-foot"><span>SOURCE · Console v5.15</span></span>
+          </span>
+        </span></button>
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face">
+            <span class="c-num">02</span>
+            <span class="flip-title">Zero-touch</span>
+            <p>Adopt hardware remotely with cloud provisioning and config templates that scale.</p>
+            <span class="flip-foot"><span class="flip-hint">翻转看依据</span></span>
+          </span>
+          <span class="flip-face is-back">
+            <span class="kicker">EVIDENCE</span>
+            <ul>
+              <li>模板下发后开箱即用，现场无需工程师</li>
+              <li>批量采纳 200 台设备，平均 6 分钟完成</li>
+            </ul>
+            <span class="flip-foot"><span>SOURCE · MSP pilot</span></span>
+          </span>
+        </span></button>
+        <button class="flipcard" type="button"><span class="flip-inner">
+          <span class="flip-face">
+            <span class="c-num">03</span>
+            <span class="flip-title">MSP-ready</span>
+            <p>Multi-tenant org structure, role-based access and per-client reporting out of the box.</p>
+            <span class="flip-foot"><span class="flip-hint">翻转看依据</span></span>
+          </span>
+          <span class="flip-face is-back">
+            <span class="kicker">EVIDENCE</span>
+            <ul>
+              <li>组织 / 站点 / 角色三层权限，客户隔离</li>
+              <li>月度报告自动生成，可白牌</li>
+            </ul>
+            <span class="flip-foot"><span>SOURCE · SLA 服务体系</span></span>
+          </span>
+        </span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- X6 动态流程图 -->
+  <section class="sec" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FLOW · ANTV X6</span>
+        <h2>流程图由 JSON spec 动态生成</h2>
+        <p class="sec-sub">同一份 spec 可带多个场景，支持分步播放、节点拖拽与现场编辑；渲染器离线自包含，无任何外部请求。</p>
+      </div>
+      <div class="flow-bar">
+        <span class="flow-title"><strong>Support Service · 端到端流程</strong><span>data-format="web"</span></span>
+        <span class="flow-acts">
+          <button class="btn btn-text" type="button" data-keys aria-label="快捷键"><span class="key-label">快捷键</span> <kbd class="kbd">?</kbd></button>
+          <button class="btn btn-secondary" type="button" data-modal-open="#demoModal">弹窗放大</button>
+        </span>
+      </div>
+      <div class="flow-wrap">
+        <div class="flow-host" id="mainFlow" data-flow-src="../adapters/flow/x6-flow-studio.html" data-flow-auto
+             data-flow-title="Omada support service flow"></div>
+        <p class="flow-keyhint">← → 步骤　·　空格 播放　·　F 适应　·　E 编辑　·　T 改文字　·　<button type="button" data-keys>? 全部快捷键</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- v3.2.1 新增：步骤器 / 原型壳 / 母子折叠表 -->
+  <section class="sec tile-alt" id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">V3.1 · PATTERNS</span>
+        <h2>有序的东西用步骤器讲</h2>
+        <p class="sec-sub">顶部步骤条 + 中间舞台 + 底部方向键与圆点；方向键与数字键同步接入快捷键面板，不需要另写一套交互。</p>
+      </div>
+
+      <div class="omd-shell" data-stepper style="--steps:3">
+        <div class="omd-steps" role="tablist">
+          <button class="omd-step" type="button" role="tab" data-step="0"><span class="omd-no">01</span><span><b>Adopt</b><small>零接触采纳设备</small></span></button>
+          <button class="omd-step" type="button" role="tab" data-step="1"><span class="omd-no">02</span><span><b>Configure</b><small>模板下发与校验</small></span></button>
+          <button class="omd-step" type="button" role="tab" data-step="2"><span class="omd-no">03</span><span><b>Operate</b><small>监控与工单履约</small></span></button>
+        </div>
+        <div class="omd-stage">
+          <div class="omd-slide" data-slide>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 01</span><h3>先把设备收进控制台</h3><p>原型壳 <code class="mono">.omd-proto</code> 可以在 demo 里直接假装一个产品界面，顶栏与二级 tab 都是现成的。</p></div>
+              <span class="tag">PROTOTYPE</span>
+            </div>
+            <div class="omd-proto">
+              <div class="omd-appbar"><b>Omada Console</b><span>Sites / Devices</span><span>demo</span></div>
+              <div class="omd-subtabs">
+                <button type="button" class="is-on">Pending<em>3</em></button>
+                <button type="button">Adopted</button>
+                <button type="button">Offline</button>
+              </div>
+              <div style="padding:14px">
+                <div class="omd-note">待采纳设备列表为演示占位：无真实数据时不填具体数字，只保留版式与交互。</div>
+              </div>
+            </div>
+          </div>
+          <div class="omd-slide" data-slide hidden>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 02</span><h3>母行给人看，子行给系统对账</h3><p>汇总行与拆分行同表展示，点三角折叠；列宽走 <code class="mono">--tree-cols</code>。</p></div>
+              <span class="tag">FOLD TABLE</span>
+            </div>
+            <div class="omd-tree">
+              <div class="omd-trow is-head"><span></span><span>SKU / Description</span><span>Line type</span><span class="is-num">Qty</span><span class="is-num">Unit</span><span class="is-num">Total</span></div>
+              <div class="omd-trow is-parent">
+                <button class="omd-fold is-open" type="button" data-fold="BG-001" aria-expanded="true" aria-label="Toggle"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="omd-cell"><b>BUNDLE-DEMO-01</b><small>Switch + 3Y Device Support · 演示数据</small></div>
+                <div>Bundle view</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div>
+              </div>
+              <div class="omd-trow is-child" data-child="BG-001"><span></span><div class="omd-cell"><code>DEVICE</code>硬件行</div><div>Hardware SKU</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div></div>
+              <div class="omd-trow is-child" data-child="BG-001"><span></span><div class="omd-cell"><code>SERVICE</code>服务行</div><div>Service SKU</div><div class="is-num">20</div><div class="is-num">—</div><div class="is-num">—</div></div>
+            </div>
+          </div>
+          <div class="omd-slide" data-slide hidden>
+            <div class="omd-slide-head">
+              <div><span class="kicker">STEP 03</span><h3>对外就是一张纸</h3><p>深色抬头 + 两栏页脚的文件框 <code class="mono">.omd-doc</code>，用于报价单 / 交付单 / 证书。</p></div>
+              <span class="tag">DOCUMENT</span>
+            </div>
+            <div class="omd-doc">
+              <div class="omd-doc-head">
+                <div><span>SERVICE REPORT</span><h3>Sample Customer · Building C</h3></div>
+                <div><b>R-DEMO-0001</b><small>Monthly<br>Omada Networks</small></div>
+              </div>
+              <div class="omd-doc-foot">
+                <div><p>演示用占位内容。真实数据接入前不呈现指标。</p></div>
+                <div><span>Uptime</span><b>—</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="omd-nav">
+          <button class="omd-arrow" type="button" data-step-prev aria-label="Previous">‹</button>
+          <div class="omd-dots"><button type="button" data-dot="0" class="is-on" aria-label="1"></button><button type="button" data-dot="1" aria-label="2"></button><button type="button" data-dot="2" aria-label="3"></button></div>
+          <span class="omd-page"><b data-step-page>1</b> / 3</span>
+          <button class="omd-arrow" type="button" data-step-next aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tile-ink">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+      <div class="sec-head">
+        <span class="kicker">GET STARTED</span>
+        <h2 style="font-size:var(--type-title);font-weight:var(--fw-bold);margin:.3em 0 0;color:var(--on-ink-1)">Bring your first site online in minutes.</h2>
+      </div>
+      <a class="btn btn-primary" href="#">Create free account</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="wordmark" role="img" aria-label="Omada"></span>
+    <span>OMADA DESIGN SYSTEM v3.4.0 · data-format="web" · keys / stepper / fold table <span class="dot-live"></span></span>
+  </footer>
+
+  <!-- 弹窗：内容可以是任意 core 组件，包括一张完整的 X6 流程图 -->
+  <div class="omd-overlay" id="demoModal">
+    <div class="omd-modal is-wide">
+      <div class="omd-head">
+        <div class="omd-titles">
+          <h3>Support Service · 端到端流程</h3>
+          <span class="omd-meta">X6 渲染 · ESC / 点背景关闭</span>
+        </div>
+        <button class="omd-close" type="button" data-modal-close aria-label="Close">×</button>
+      </div>
+      <div class="omd-body">
+        <div class="callout is-accent"><span class="callout-lbl">SPEC</span><p>弹窗内的流程图延迟挂载：只有真正打开时才注入渲染器，首屏不被拖累。</p></div>
+        <div class="flow-host" data-flow-src="../adapters/flow/x6-flow-studio.html" data-flow-title="Flow in modal"></div>
+      </div>
+      <div class="omd-foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>关闭</button>
+        <a class="btn btn-primary" href="#">导出 spec</a>
+      </div>
+    </div>
+  </div>
+
+<script src="../core/interactions.js"></script>
+<script src="../adapters/flow/omada-flow.js"></script>
+<script>
+  /* 画布快捷键：宿主与 iframe 内部按键走同一张表 */
+  Omada.flow.keys(document.getElementById('mainFlow'), {
+    scenes: [{ id: 0, title: 'Service flow' }]
+  });
+  /* 步骤器的键也注到同一张表 */
+  var shell = document.querySelector('[data-stepper]');
+  if (shell) Omada.keys.add([
+    { section: 'Rollout', scope: shell, label: '下一步 / 上一步（步骤器）', keys: ['j', 'k'], hint: ['J', 'K'],
+      run: function (k) { shell.__step.go(shell.__step.index() + (k.toLowerCase() === 'j' ? 1 : -1)); } }
+  ]);
+  document.addEventListener('omada:flow-toast', function (e) {
+    var el = document.createElement('div');
+    el.className = 'alert is-warn';
+    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80';
+    el.textContent = e.detail.zh;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2200);
+  });
+</script>
+</body>
+</html>

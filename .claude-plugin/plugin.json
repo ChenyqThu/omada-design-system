@@ -1,0 +1,24 @@
+{
+  "name": "omada-design-system",
+  "version": "4.1.0",
+  "description": "TP-Link Omada Brand Editorial & Visual Deliverable System: 27-type editorial diagrams, AntV X6 dynamic flows, 1920x1080 decks (.pptx), A4 flyers & datasheets (.pdf), Stageshow web motion, and multi-level radar + Smart Axis-Break version timelines.",
+  "author": {
+    "name": "Lucien Chen",
+    "url": "https://github.com/ChenyqThu"
+  },
+  "homepage": "https://github.com/ChenyqThu/omada-design-system",
+  "repository": "https://github.com/ChenyqThu/omada-design-system",
+  "license": "MIT",
+  "keywords": [
+    "omada",
+    "design-system",
+    "diagram",
+    "flow",
+    "deck",
+    "pptx",
+    "flyer",
+    "stageshow",
+    "radar",
+    "timeline"
+  ]
+}

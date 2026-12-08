@@ -1,0 +1,33 @@
+{
+  "name": "omada-stage",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Omada Stage Adapter: Stageshow kit + Omada look, Omada gold examples, viewer, filming and single-file builds.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "film": "node scripts/film_stage.mjs",
+    "build:one": "node scripts/build_stage.mjs",
+    "build": "node scripts/build_stage.mjs --all-omada",
+    "map": "node scripts/build_stage_map.mjs",
+    "check:map": "node scripts/build_stage_map.mjs --check"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.5",
+    "typescript": "^5.6.3",
+    "playwright-core": "^1.52.0",
+    "postcss": "^8.5.6"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "kit": 1,
+ "name": "omada",
+ "sr": 48000,
+ "note": "Omada 视频默认音效套件，基于 earshot minimal 预设：短、干、轻，效果主导、无音乐床。每个角色写明选择理由；改声音只改这里，镜头与分镜只写角色名。",
+ "roles": {
+  "tick": {"sound": "pro_hover_tick/soft", "takes": 3, "align": "onset", "level_db": -10.0, "min_gap_ms": 66, "note": "换位、刻度逐个出现：全套最轻的一档，三条取样轮换，避免机枪感"},
+  "tick.crisp": {"sound": "pro_click/tink", "takes": 2, "align": "onset", "level_db": -12.0, "note": "开场第一笔：比 tick 更亮的单点，只用于段落起点"},
+  "tock": {"sound": "pro_tap/soft", "takes": 3, "align": "onset", "level_db": -8.0, "note": "轻触、悬停确认：比 tick 低沉，适合卡片翻面与开关落定"},
+  "hit": {"sound": "pro_impact/air", "takes": 2, "align": "onset", "level_db": -2.0, "note": "重拍：全片至多一两次（如 crash-zoom 落点），空气感冲击，不用爆裂声"},
+  "land": {"sound": "pro_pop_in/deep", "takes": 3, "align": "onset", "level_db": -6.5, "note": "主元素落位：一句话收束、标志落定"},
+  "land.light": {"sound": "fit/land.light/fingertip_book", "takes": 3, "align": "onset", "level_db": -7.5, "min_gap_ms": 100, "note": "卡片、截图落桌：指尖碰书页的轻落，连发时取样轮换"},
+  "pop": {"sound": "pro_pop_in/round", "takes": 4, "align": "onset", "level_db": -7.0, "note": "小元素弹出：徽标、气泡、提示"},
+  "whoosh.short": {"sound": "whoosh_fast/tight", "takes": 3, "align": "peak", "level_db": -8.0, "note": "快速退场、收束：短而紧的风声，峰值对齐动作最快处"},
+  "whoosh.long": {"sound": "pro_whoosh_big/swell", "takes": 2, "align": "peak", "level_db": -7.0, "note": "推镜、整屏转场：带低频托底的长风声，峰值对齐推镜中段"},
+  "suck": null,
+  "riser": null,
+  "drop": {"sound": "pro_sub_drop/soft", "takes": 1, "align": "onset", "level_db": -6.0, "note": "低频落地：品牌落版的可选重音，与 land 二选一"},
+  "key": {"sound": "pro_typing_key/soft", "takes": 8, "align": "onset", "level_db": -13.0, "min_gap_ms": 87, "note": "打字：柔和键声，按约 100 ms 一键放置，不逐字符配音"},
+  "key.space": {"sound": "pro_typing_key/tick", "takes": 4, "align": "onset", "level_db": -12.0, "note": "空格键：比字符键更脆"},
+  "key.return": {"sound": "pro_typing_key/double", "takes": 2, "align": "onset", "level_db": -10.0, "note": "回车提交"},
+  "click": {"sound": "pro_click/soft", "takes": 2, "align": "onset", "level_db": -8.0, "offset_ms": -20, "note": "光标点击：声音略领先画面一帧以内，读作按下"},
+  "click.confirm": {"sound": "pro_notify/ding_1822", "takes": 1, "align": "onset", "level_db": -11.0, "note": "操作成功：短提示音，用于状态变化而非每次点击"},
+  "snap": {"sound": "fit/snap/switch_flip", "takes": 2, "align": "onset", "level_db": -5.0, "note": "开关、吸附：机械拨动声"},
+  "swell": null,
+  "bell": {"sound": "pro_notify/ding_1822", "takes": 1, "align": "onset", "level_db": -9.0, "note": "落版签名：标语出现时一声提示音，全片一次"},
+  "text": {"sound": "fit/land.light/finger_phone", "takes": 3, "align": "onset", "level_db": -8.0, "note": "文字入场：极轻的触屏声，标题、句干、字标出现时"}
+ },
+ "off": {
+  "suck": "默认关闭：反向风声叠在切点上会让揭示显得用力",
+  "riser": "默认关闭：Omada 不做渐强铺垫；需要时只用 pro_riser/air_gate 短版，不用无限升调",
+  "swell": "默认关闭：whoosh.long 自带低频托底，无需再叠"
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "system": "Omada Design System",
+  "version": "4.1.0",
+  "architecture": "Standalone pure-Node multi-skill repository (6 orthogonal skills + shared editorial core + omada-ui-kit asset/token bridge).",
+  "ecosystem": {
+    "knowledge": "jarvis-kos (source_id: omada — Omada Brain)",
+    "productUi": "@chenyqthu/omada-ui-kit",
+    "editorialVisuals": "@chenyqthu/omada-design-system",
+    "promoFilms": "omada-reel (omada-promo-director)",
+    "controllerOps": "omada-skill (MCP + OpenAPI SDK)"
+  },
+  "skills": {
+    "omada-diagram": {
+      "path": "skills/omada-diagram/SKILL.md",
+      "adapter": "adapters/diagram/diagram-spec.md",
+      "typeMap": "adapters/diagram/type-map.json",
+      "sample": "samples/editorial-diagrams.html",
+      "cli": ["scripts/drawio-extract.mjs", "scripts/mermaid-extract.mjs", "scripts/build-artifact.mjs", "scripts/verify-artifact.mjs"]
+    },
+    "omada-flow": {
+      "path": "skills/omada-flow/SKILL.md",
+      "adapter": "adapters/flow/flow-spec.md",
+      "renderer": "adapters/flow/x6-flow-studio.html",
+      "sample": "samples/flow-ztp-seed.json",
+      "cli": ["scripts/build-flow.mjs", "scripts/build-artifact.mjs", "scripts/verify-artifact.mjs"]
+    },
+    "omada-deck": {
+      "path": "skills/omada-deck/SKILL.md",
+      "adapter": "adapters/deck/deck.css",
+      "layouts": "skills/omada-deck/references/layouts-L01-L11.md",
+      "samples": ["samples/deck-layouts-l01-l11.html", "samples/deck-starter.html", "samples/html-demo.html"],
+      "cli": ["scripts/build-artifact.mjs", "scripts/export-pptx.mjs", "scripts/verify-artifact.mjs"]
+    },
+    "omada-flyer": {
+      "path": "skills/omada-flyer/SKILL.md",
+      "adapter": "adapters/flyer/flyer.css",
+      "samples": ["samples/flyer.html", "samples/flyer-datasheet.html", "samples/flyer-solution-comparison.html"],
+      "cli": ["scripts/generate-qr.mjs", "scripts/build-artifact.mjs", "scripts/export-pdf.mjs", "scripts/verify-artifact.mjs"]
+    },
+    "omada-stage": {
+      "path": "skills/omada-stage/SKILL.md",
+      "adapter": "adapters/stage/stage-spec.md",
+      "exampleMap": "adapters/stage/stage-map.json",
+      "goldExamples": ["omada-licenses", "omada-ztp-rollout", "omada-ai-roaming", "omada-guard-alert"],
+      "upstream": "skills/stageshow/UPSTREAM.md",
+      "cli": ["adapters/stage/scripts/build_stage.mjs", "adapters/stage/scripts/build_stage_map.mjs", "scripts/verify-artifact.mjs"]
+    },
+    "omada-benchmark": {
+      "path": "skills/omada-benchmark/SKILL.md",
+      "adapters": ["adapters/radar/radar-spec.md", "adapters/timeline/timeline-spec.md"],
+      "samples": ["samples/radar-sdn-seed.json", "samples/timeline-evolution-seed.json", "samples/benchmark-brief.html"],
+      "cli": ["scripts/build-radar.mjs", "scripts/build-timeline.mjs", "scripts/build-artifact.mjs", "scripts/verify-artifact.mjs"]
+    }
+  },
+  "switches": {
+    "data-format": ["web", "deck", "print", "ui"],
+    "data-brand": ["omada", "omada-pro", "vigi", "festa"],
+    "data-theme": ["light", "dark"],
+    "data-accent": ["green", "teal", "blue", "indigo"],
+    "data-density": ["compact", "standard", "loose"],
+    "data-fontscale": ["small", "standard", "large"],
+    "data-motion": ["on", "off"]
+  },
+  "bridges": {
+    "tokenSnapshot": "core/tokens.snapshot.json",
+    "tokenBridge": "core/token-bridge.json",
+    "uikitAssets": "core/uikit-assets.json",
+    "videoSfxArchive": "docs/sfx-omada-kit.json"
+  }
+}

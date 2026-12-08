@@ -1,0 +1,264 @@
+{
+  "name": "Omada Design System",
+  "version": "4.1.0",
+  "description": "Compatibility metadata; CSS is authoritative. Selector-aware generated values are in tokens.snapshot.json.",
+  "brand": {
+    "primary": " #00A870",
+    "primaryHover": " #18B782",
+    "primaryPress": " #009765",
+    "teal": "#0A5A5A"
+  },
+  "semantic": {
+    "ok": "#00A870",
+    "info": "#0069CB",
+    "warning": "#FF8C27",
+    "danger": "#EE385C"
+  },
+  "chart": [
+    "#00A870",
+    "#0069CB",
+    "#FF8C27",
+    "#585781",
+    "#FFCB00",
+    "#EE385C",
+    "#0E8C8C",
+    "#999999"
+  ],
+  "neutral": {
+    "paper": "#FFFFFF",
+    "paperAlt": "#F4F4F4",
+    "paperApp": "#F7F7F7",
+    "ink": "#1A1A1A",
+    "text1": "#2B2B2B",
+    "text2": "#636363",
+    "text3": "#595959",
+    "line": "#E5E5E5",
+    "lineStrong": "#CCCCCC"
+  },
+  "font": {
+    "sans": "'Manrope','TP-Link Aktiv','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif",
+    "mono": "'Cascadia Code','SF Mono',ui-monospace,Menlo,Consolas,monospace"
+  },
+  "radius": {
+    "xs": 2,
+    "s": 3,
+    "m": 4,
+    "l": 8,
+    "xl": 12,
+    "2xl": 16,
+    "pill": 999
+  },
+  "measure": {
+    "--measure-sub": "62ch",
+    "--measure-narrow": "46ch",
+    "note": "Section subtitles and leads are measure-capped; headings stay full width."
+  },
+  "componentTokens": {
+    "flip": {
+      "--flip-cols": 3,
+      "--flip-h": "200px"
+    },
+    "modal": {
+      "--modal-w": "720px",
+      "--modal-wide": "1040px",
+      "--modal-h": "84vh"
+    },
+    "flow": {
+      "--flow-h": "460px",
+      "--flow-h-tall": "640px",
+      "--flow-h-deck": "720px",
+      "--flow-h-print": "420px"
+    },
+    "keys": {
+      "--kbd-bg": "#F4F4F4",
+      "--kbd-line": "#CCCCCC",
+      "note": "Key chips invert inside .omd-tab.is-on / .btn-primary / .on-ink"
+    },
+    "stepper": {
+      "--steps": 3,
+      "note": "Column count of .omd-steps; slides are toggled by [hidden]"
+    },
+    "tree": {
+      "--tree-cols": "34px minmax(230px,1.55fr) minmax(160px,.9fr) 74px 104px 116px",
+      "note": "Grid template of .omd-trow; override per table"
+    },
+    "clamp": {
+      "--clamp": 2,
+      "note": "Line count of .omd-clamp; @media print unclamps"
+    }
+  },
+  "logo": {
+    "assets": [
+      "core/assets/omada-logo.svg",
+      "core/assets/omada-logo-brand.svg",
+      "core/assets/omada-logo-dark.svg",
+      "core/assets/omada-mark.svg",
+      "core/assets/omada-mark-brand.svg"
+    ],
+    "rule": "Header/footer logos render in brand green. Use the mask技法 (.brand-logo) or the pre-colored *-brand.svg; never an <img> pointing at the currentColor SVG."
+  },
+  "scaleProfiles": {
+    "deck": {
+      "canvas": "1920x1080",
+      "body": 26,
+      "title": 56,
+      "hero": 96,
+      "stat": 120
+    },
+    "web": {
+      "canvas": "responsive",
+      "body": 16,
+      "title": 36,
+      "hero": 60,
+      "stat": 56
+    },
+    "print": {
+      "canvas": "A4 794x1123",
+      "body": 12.5,
+      "title": 27,
+      "hero": 46,
+      "stat": 44
+    },
+    "ui": {
+      "canvas": "console",
+      "body": 14,
+      "title": 28,
+      "hero": 36,
+      "stat": 40
+    }
+  },
+  "themes": {
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "accent": [
+      "green",
+      "teal",
+      "blue",
+      "indigo"
+    ],
+    "density": [
+      "compact",
+      "standard",
+      "loose"
+    ],
+    "fontscale": [
+      "small",
+      "standard",
+      "large"
+    ]
+  },
+  "load": {
+    "always": [
+      "core/fonts.css",
+      "core/tokens.css",
+      "core/scale.css"
+    ],
+    "components": [
+      "core/components.css"
+    ],
+    "behavior": [
+      "core/interactions.js"
+    ],
+    "switchable": [
+      "core/theme.css"
+    ],
+    "adapters": {
+      "deck": [
+        "adapters/deck/deck.css",
+        "adapters/deck/deck-stage.js"
+      ],
+      "web": [
+        "adapters/html-demo/html-demo.css"
+      ],
+      "print": [
+        "adapters/flyer/flyer.css"
+      ],
+      "flow": [
+        "adapters/flow/flow.css",
+        "adapters/flow/omada-flow.js",
+        "adapters/flow/x6-flow-studio.html"
+      ],
+      "diagram": [
+        "adapters/diagram/diagram.css",
+        "adapters/diagram/diagram-spec.md",
+        "adapters/diagram/type-map.json"
+      ]
+    }
+  },
+  "behavior": {
+    "Omada.ui": [
+      "bind",
+      "flip",
+      "openModal",
+      "closeModal",
+      "stepper",
+      "tree",
+      "clamp"
+    ],
+    "Omada.keys": [
+      "add",
+      "clear",
+      "list",
+      "show",
+      "isOpen",
+      "handle"
+    ],
+    "Omada.flow": [
+      "mount",
+      "mountAll",
+      "spec",
+      "send",
+      "keys",
+      "controls",
+      "setScene"
+    ]
+  },
+  "diagram": {
+    "types": 27,
+    "variants": [
+      "light",
+      "dark",
+      "full-editorial"
+    ],
+    "detail": [
+      "simplified",
+      "balanced",
+      "faithful"
+    ],
+    "output": [
+      "html",
+      "svg",
+      "png",
+      "html+png"
+    ],
+    "size": [
+      "doc-inline",
+      "doc-wide",
+      "slide-16x9",
+      "slide-4x3",
+      "social-og",
+      "social-square",
+      "print-a4-landscape",
+      "print-letter-landscape",
+      "fit"
+    ],
+    "skill": "skills/diagram-design/SKILL.md"
+  },
+  "tokenSnapshot": "core/tokens.snapshot.json",
+  "action": {
+    "background": " #008055",
+    "hover": " #006A48",
+    "press": " #00543A",
+    "foreground": "#FFFFFF",
+    "link": " #006A48",
+    "logo": " #00A870"
+  },
+  "brands": [
+    "omada",
+    "omada-pro",
+    "vigi",
+    "festa"
+  ]
+}

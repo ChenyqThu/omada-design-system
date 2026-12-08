@@ -1,0 +1,41 @@
+/* ============================================================================
+   Omada DS v3 · adapters/flyer/flyer.css   —  一页 FLYER 适配层（print / A4）
+   ----------------------------------------------------------------------------
+   依赖 core。页面使用：<html data-format="print">。A4 794×1123 @96dpi。
+   单页海报结构：页眉品牌条 + hero + 三栏特性 + 数据条 + 页脚 CTA。
+   @media print 已处理（A4 无边距）。
+   ============================================================================ */
+
+html,body { margin:0; background:var(--paper-alt); }
+.sheet { position:relative; width:794px; min-height:1123px; margin:24px auto; background:var(--paper);
+  color:var(--text-1); font-family:var(--font-sans); font-size:var(--type-body); line-height:var(--lh-body);
+  padding:var(--pad-top) var(--pad-x) var(--pad-bottom); display:flex; flex-direction:column;
+  box-shadow:0 8px 30px rgba(0,0,0,.08); overflow:hidden; }
+.sheet * { box-sizing:border-box; }
+
+.fl-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px;
+  border-bottom:1px solid var(--line); margin-bottom:28px; }
+.fl-top .wordmark { height:22px; display:block; }
+.fl-top .meta { font-family:var(--font-mono); font-size:var(--type-kicker); letter-spacing:.08em; color:var(--text-3); text-transform:uppercase; }
+
+.fl-hero h1 { font-size:var(--type-hero); font-weight:var(--fw-light); line-height:1.04; letter-spacing:var(--ls-tight); margin:.1em 0 .35em; }
+.fl-hero h1 strong { font-weight:var(--fw-bold); color:var(--brand); }
+.fl-hero .lead { font-size:var(--type-subtitle); font-weight:var(--fw-light); color:var(--text-2); margin:0 0 28px; max-width:30em; }
+
+.fl-band { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap-card); margin:8px 0 28px; }
+.fl-stats { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:var(--gap-card);
+  padding:22px; background:var(--paper-alt); border-radius:var(--radius-l); margin-bottom:28px; }
+
+.fl-cta { margin-top:auto; display:flex; justify-content:space-between; align-items:center;
+  padding-top:18px; border-top:1px solid var(--line); }
+.fl-cta .qr { width:74px; height:74px; padding:4px; border:1px solid var(--line); border-radius:var(--radius-m); background:var(--paper);
+  display:flex; align-items:center; justify-content:center; flex:none; }
+.fl-cta .qr svg { width:100%; height:100%; display:block; }
+.fl-hero h1 strong { font-weight:var(--fw-bold); color:var(--action-bg); }
+
+@media print {
+  @page { size:A4; margin:0; }
+  html,body { background:#fff; }
+  .sheet { margin:0; box-shadow:none; width:210mm; height:297mm; min-height:297mm; max-height:297mm; page-break-after:always; break-after:page; }
+  .sheet:last-of-type { page-break-after:auto; break-after:auto; }
+}

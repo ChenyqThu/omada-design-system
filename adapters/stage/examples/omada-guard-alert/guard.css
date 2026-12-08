@@ -1,0 +1,238 @@
+.grd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--ss-canvas);
+  overflow: hidden;
+}
+
+.grd-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 10%, var(--ss-accent-soft), transparent 60%);
+  pointer-events: none;
+}
+
+.grd-stack {
+  position: relative;
+  width: min(608px, calc(100% - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grd-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: var(--ss-radius-window);
+  background: var(--ss-raised);
+  border: 1px solid var(--ss-line);
+  transition: border-color 220ms ease;
+}
+
+.grd-banner[data-state='alert'] {
+  border-color: var(--ss-danger);
+}
+
+.grd-banner[data-state='protected'] {
+  border-color: var(--ss-accent);
+}
+
+.grd-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.grd-beacon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ss-accent);
+  flex: none;
+}
+
+.grd-beacon[data-state='alert'] {
+  background: var(--ss-danger);
+}
+
+.grd-beacon[data-state='isolating'] {
+  background: var(--ss-warning);
+}
+
+.grd-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.grd-banner-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ss-text-strong);
+}
+
+.grd-banner-sub {
+  font-size: 11.5px;
+  color: var(--ss-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grd-chip {
+  font-family: var(--ss-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--ss-radius-pill);
+  background: var(--ss-well);
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.grd-chip[data-state='alert'] {
+  background: var(--ss-danger-soft);
+  color: var(--ss-danger-text);
+}
+
+.grd-chip[data-state='isolating'] {
+  background: var(--ss-warning-soft);
+  color: var(--ss-warning-text);
+}
+
+.grd-chip[data-state='protected'] {
+  background: var(--ss-success-soft);
+  color: var(--ss-success-text);
+}
+
+.grd-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grd-window {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grd-win-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grd-win-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.grd-sla {
+  margin-left: auto;
+  font-family: var(--ss-mono);
+  font-size: 11px;
+  color: var(--ss-accent-text);
+}
+
+.grd-ports {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+.grd-port {
+  height: 48px;
+  border-radius: 6px;
+  border: 1px solid var(--ss-line);
+  background: var(--ss-well);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.grd-port-num {
+  font-family: var(--ss-mono);
+  font-size: 10.5px;
+  color: var(--ss-text);
+}
+
+.grd-port-led {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ss-accent);
+}
+
+.grd-port[data-port-state='alert'] {
+  border-color: var(--ss-danger);
+  background: var(--ss-danger-soft);
+}
+
+.grd-port[data-port-state='alert'] .grd-port-led {
+  background: var(--ss-danger);
+}
+
+.grd-port[data-port-state='isolating'] {
+  border-color: var(--ss-warning);
+  background: var(--ss-warning-soft);
+}
+
+.grd-port[data-port-state='isolating'] .grd-port-led {
+  background: var(--ss-warning);
+}
+
+.grd-port[data-port-state='protected'] {
+  border-color: var(--ss-line-strong);
+  opacity: 0.6;
+}
+
+.grd-port[data-port-state='protected'] .grd-port-led {
+  background: var(--ss-warning);
+}
+
+.grd-win-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--ss-line-faint);
+}
+
+.grd-foot-stat {
+  font-family: var(--ss-mono);
+  font-size: 11px;
+  color: var(--ss-text);
+}
+
+.grd-foot-stat strong {
+  color: var(--ss-text-strong);
+}
+
+.ss-stage[data-layout='compact'] .grd-stack {
+  width: calc(100% - 20px);
+  gap: 8px;
+}
+
+.ss-stage[data-layout='compact'] .grd-banner {
+  padding: 9px 10px;
+}
+
+.ss-stage[data-layout='compact'] .grd-ports {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ss-stage[data-layout='compact'] .grd-win-foot {
+  display: none;
+}

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "uikitDetected": true,
+  "alignment": [
+    {
+      "role": "Brand Primary",
+      "dsToken": "--brand",
+      "uikitToken": "--omada-brand",
+      "canonical": "#00A870",
+      "dsValue": "#00A870",
+      "uikitValue": "#00A870",
+      "aligned": true
+    },
+    {
+      "role": "Semantic Success",
+      "dsToken": "--ok",
+      "uikitToken": "--omada-color-success",
+      "canonical": "#00A870",
+      "dsValue": "#00A870",
+      "uikitValue": "#00A870",
+      "aligned": true
+    },
+    {
+      "role": "Semantic Warning",
+      "dsToken": "--warn",
+      "uikitToken": "--omada-color-warning",
+      "canonical": "#FF8C27",
+      "dsValue": "#FF8C27",
+      "uikitValue": "#FF8C27",
+      "aligned": true
+    },
+    {
+      "role": "Semantic Danger",
+      "dsToken": "--danger",
+      "uikitToken": "--omada-color-error",
+      "canonical": "#EE385C",
+      "dsValue": "#EE385C",
+      "uikitValue": "#EE385C",
+      "aligned": true
+    },
+    {
+      "role": "Semantic Info",
+      "dsToken": "--info",
+      "uikitToken": "--omada-color-info",
+      "canonical": "#0069CB",
+      "dsValue": "#0069CB",
+      "uikitValue": "#0069CB",
+      "aligned": true
+    },
+    {
+      "role": "Primary Text",
+      "dsToken": "--text-1",
+      "uikitToken": "--omada-text-primary",
+      "canonical": "#2B2B2B",
+      "dsValue": "#2B2B2B",
+      "uikitValue": "#2B2B2B",
+      "aligned": true
+    },
+    {
+      "role": "Secondary Text",
+      "dsToken": "--text-2",
+      "uikitToken": "--omada-text-secondary",
+      "canonical": "#636363",
+      "dsValue": "#636363",
+      "uikitValue": "#636363",
+      "aligned": true
+    },
+    {
+      "role": "Paper Surface",
+      "dsToken": "--paper",
+      "uikitToken": "--omada-bg-surface",
+      "canonical": "#FFFFFF",
+      "dsValue": "#FFFFFF",
+      "uikitValue": "#FFFFFF",
+      "aligned": true
+    },
+    {
+      "role": "Alternate Surface",
+      "dsToken": "--paper-alt",
+      "uikitToken": "--omada-bg-field",
+      "canonical": "#F4F4F4",
+      "dsValue": "#F4F4F4",
+      "uikitValue": "#F4F4F4",
+      "aligned": true
+    },
+    {
+      "role": "App Canvas",
+      "dsToken": "--paper-app",
+      "uikitToken": "--omada-bg-page",
+      "canonical": "#F7F7F7",
+      "dsValue": "#F7F7F7",
+      "uikitValue": "#F7F7F7",
+      "aligned": true
+    }
+  ],
+  "intentionalDivergences": [
+    {
+      "role": "Text Link Color",
+      "editorial": {
+        "token": "--link",
+        "value": "#006A48",
+        "rationale": "Editorial brand green link meeting >= 6:1 contrast on light paper"
+      },
+      "uiKit": {
+        "token": "--omada-link",
+        "value": "#0069CB",
+        "rationale": "Controller v6.3 interactive console link convention"
+      }
+    },
+    {
+      "role": "Top Bar Surface",
+      "editorial": {
+        "value": "flat var(--paper) + 1px var(--line)",
+        "rationale": "Zero-gradient Swiss editorial rule"
+      },
+      "uiKit": {
+        "token": "--omada-topbar-bg",
+        "value": "linear-gradient(90deg, #038069 0%, #026E64 100%)",
+        "rationale": "Authentic Controller v6.3 header chrome"
+      }
+    }
+  ],
+  "contrastMatrix": [
+    {
+      "brand": "omada",
+      "theme": "light",
+      "actionBg": "#008055",
+      "actionFg": "#FFFFFF",
+      "link": "#006A48",
+      "paper": "#FFFFFF",
+      "paperAlt": "#F4F4F4",
+      "ratios": {
+        "actionContrast": 4.98,
+        "linkOnPaper": 6.66,
+        "linkOnAlt": 6.05,
+        "text3OnAlt": 6.37
+      },
+      "passAA": true
+    },
+    {
+      "brand": "omada",
+      "theme": "dark",
+      "actionBg": "#24C08A",
+      "actionFg": "#101914",
+      "link": "#65D5AA",
+      "paper": "#17181A",
+      "paperAlt": "#202225",
+      "ratios": {
+        "actionContrast": 7.67,
+        "linkOnPaper": 9.86,
+        "linkOnAlt": 8.85,
+        "text3OnAlt": 7.07
+      },
+      "passAA": true
+    },
+    {
+      "brand": "omada-pro",
+      "theme": "light",
+      "actionBg": "#086666",
+      "actionFg": "#FFFFFF",
+      "link": "#065F5F",
+      "paper": "#FFFFFF",
+      "paperAlt": "#F4F4F4",
+      "ratios": {
+        "actionContrast": 6.77,
+        "linkOnPaper": 7.47,
+        "linkOnAlt": 6.8,
+        "text3OnAlt": 6.37
+      },
+      "passAA": true
+    },
+    {
+      "brand": "omada-pro",
+      "theme": "dark",
+      "actionBg": "#38C6B8",
+      "actionFg": "#0C1817",
+      "link": "#6AE0D4",
+      "paper": "#17181A",
+      "paperAlt": "#202225",
+      "ratios": {
+        "actionContrast": 8.58,
+        "linkOnPaper": 11.19,
+        "linkOnAlt": 10.04,
+        "text3OnAlt": 7.07
+      },
+      "passAA": true
+    },
+    {
+      "brand": "vigi",
+      "theme": "light",
+      "actionBg": "#005BB5",
+      "actionFg": "#FFFFFF",
+      "link": "#0052A3",
+      "paper": "#FFFFFF",
+      "paperAlt": "#F4F4F4",
+      "ratios": {
+        "actionContrast": 6.64,
+        "linkOnPaper": 7.68,
+        "linkOnAlt": 6.98,
+        "text3OnAlt": 6.37
+      },
+      "passAA": true
+    },
+    {
+      "brand": "vigi",
+      "theme": "dark",
+      "actionBg": "#5E97F0",
+      "actionFg": "#0D1624",
+      "link": "#8AB4F8",
+      "paper": "#17181A",
+      "paperAlt": "#202225",
+      "ratios": {
+        "actionContrast": 6.19,
+        "linkOnPaper": 8.43,
+        "linkOnAlt": 7.57,
+        "text3OnAlt": 7.07
+      },
+      "passAA": true
+    },
+    {
+      "brand": "festa",
+      "theme": "light",
+      "actionBg": "#4338CA",
+      "actionFg": "#FFFFFF",
+      "link": "#3730A3",
+      "paper": "#FFFFFF",
+      "paperAlt": "#F4F4F4",
+      "ratios": {
+        "actionContrast": 7.9,
+        "linkOnPaper": 9.93,
+        "linkOnAlt": 9.03,
+        "text3OnAlt": 6.37
+      },
+      "passAA": true
+    },
+    {
+      "brand": "festa",
+      "theme": "dark",
+      "actionBg": "#9182F0",
+      "actionFg": "#131124",
+      "link": "#B8AEFA",
+      "paper": "#17181A",
+      "paperAlt": "#202225",
+      "ratios": {
+        "actionContrast": 5.87,
+        "linkOnPaper": 8.86,
+        "linkOnAlt": 7.95,
+        "text3OnAlt": 7.07
+      },
+      "passAA": true
+    }
+  ]
+}

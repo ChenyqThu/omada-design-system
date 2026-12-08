@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "info": {
+    "title": "Omada SDN Platform Evolution (2017–2026 · DEMO)",
+    "subtitle": "Illustrative milestone timeline showing Smart Axis Break (//) compression across the 2018–2021 gap and 4-track collision-free layout across dense 2022–2026 releases.",
+    "company": "TP-Link Omada",
+    "eventTypes": {
+      "major": { "label": "Major Release", "colorToken": "--chart-1", "order": 0 },
+      "architecture": { "label": "Architecture", "colorToken": "--chart-2", "order": 1 },
+      "ai": { "label": "AI & Automation", "colorToken": "--chart-3", "order": 2 },
+      "hardware": { "label": "Hardware Wave", "colorToken": "--chart-4", "order": 3 },
+      "security": { "label": "Security & MSP", "colorToken": "--chart-5", "order": 4 }
+    }
+  },
+  "events": [
+    {
+      "id": "ev-2017-v2",
+      "year": 2017,
+      "month": 5,
+      "title": "Omada Controller v2 Baseline",
+      "description": "Centralized EAP wireless management foundation for SMB hospitality and campus sites.",
+      "type": "major",
+      "tags": ["Controller", "Wireless"],
+      "highlight": ["Controller", "EAP"]
+    },
+    {
+      "id": "ev-2017-cloud",
+      "year": 2017,
+      "month": 11,
+      "title": "Hybrid Cloud Portal Access",
+      "description": "Introduced remote cloud binding for on-premise controllers without port forwarding.",
+      "type": "architecture",
+      "tags": ["Cloud", "Controller"],
+      "highlight": ["cloud"]
+    },
+    {
+      "id": "ev-2022-v5",
+      "year": 2022,
+      "month": 3,
+      "title": "Omada SDN v5 Unified Stack",
+      "description": "Converged gateways, JetStream switches, and Wi-Fi 6 EAPs under one multi-site SDN control plane.",
+      "type": "major",
+      "tags": ["SDN", "Controller"],
+      "highlight": ["SDN", "Wi-Fi 6"]
+    },
+    {
+      "id": "ev-2022-cbc",
+      "year": 2022,
+      "month": 9,
+      "title": "Cloud-Based Controller (CBC) GA",
+      "description": "Zero-hardware SaaS controller option eliminating local server maintenance for distributed branches.",
+      "type": "architecture",
+      "tags": ["Cloud", "MSP"],
+      "highlight": ["SaaS", "Zero-hardware"]
+    },
+    {
+      "id": "ev-2023-pro",
+      "year": 2023,
+      "month": 6,
+      "title": "Omada Pro Enterprise Line",
+      "description": "Launched enterprise tier with Intelligent Anomaly Detection, WIDS/WIPS, and dedicated Pro hardware.",
+      "type": "security",
+      "tags": ["Omada Pro", "Security"],
+      "highlight": ["Omada Pro", "WIDS/WIPS"]
+    },
+    {
+      "id": "ev-2023-wifi7",
+      "year": 2023,
+      "month": 11,
+      "title": "First Enterprise Wi-Fi 7 EAPs",
+      "description": "Introduced 6 GHz 320 MHz channels, 4K-QAM, and Multi-Link Operation across flagship access points.",
+      "type": "hardware",
+      "tags": ["Wi-Fi 7", "Wireless"],
+      "highlight": ["Wi-Fi 7", "Multi-Link"]
+    },
+    {
+      "id": "ev-2024-v514",
+      "year": 2024,
+      "month": 5,
+      "title": "Zero-Touch Pre-Config & Site Templates",
+      "description": "Enabled offline VLAN, SSID, and switch profile templating before physical devices arrive on site.",
+      "type": "architecture",
+      "tags": ["ZTP", "MSP"],
+      "highlight": ["Zero-Touch", "templating"]
+    },
+    {
+      "id": "ev-2024-v515",
+      "year": 2024,
+      "month": 10,
+      "title": "Controller v5.15 & Essentials Tier",
+      "description": "Introduced free Cloud Essentials tier alongside expanded OpenAPI webhooks and MSP role controls.",
+      "type": "major",
+      "tags": ["Controller", "Cloud", "MSP"],
+      "highlight": ["Essentials", "OpenAPI"]
+    },
+    {
+      "id": "ev-2025-central",
+      "year": 2025,
+      "month": 4,
+      "title": "Omada Central Unified Console",
+      "description": "Unified Omada networking and VIGI surveillance operations inside one cross-domain cloud workspace.",
+      "type": "architecture",
+      "tags": ["Omada Central", "Cloud"],
+      "highlight": ["Omada Central", "VIGI"]
+    },
+    {
+      "id": "ev-2025-ai",
+      "year": 2025,
+      "month": 9,
+      "title": "AI RF Optimization & Loop Triage",
+      "description": "Added automated 6 GHz channel/power tuning and guided STP loop isolation workflows.",
+      "type": "ai",
+      "tags": ["AI", "Wireless"],
+      "highlight": ["AI", "6 GHz"]
+    },
+    {
+      "id": "ev-2026-v63",
+      "year": 2026,
+      "month": 2,
+      "title": "Omada Controller v6.3 Design System",
+      "description": "Delivered high-density operational UI refresh, unified telemetry panels, and standardized API schemas.",
+      "type": "major",
+      "tags": ["Controller", "SDN"],
+      "highlight": ["v6.3", "telemetry"]
+    },
+    {
+      "id": "ev-2026-v64",
+      "year": 2026,
+      "month": 7,
+      "title": "Agentic Network Ops & v6.4 Preview",
+      "description": "Guarded two-phase commit MCP tooling for automated site onboarding, alert triage, and SLA verification.",
+      "type": "ai",
+      "tags": ["AI", "MSP", "Security"],
+      "highlight": ["MCP", "two-phase commit"]
+    }
+  ]
+}
