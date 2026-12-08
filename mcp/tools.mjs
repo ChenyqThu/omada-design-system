@@ -290,9 +290,9 @@ export async function callTool(name, rawArgs = {}, ctx) {
               'omada_query_assets serves static SVG/PNG assets synced read-only from @chenyqthu/omada-ui-kit. It does NOT provide interactive React <S*> components or Controller UI prototypes.',
             notConnectedInThisMcp: {
               'omada-ui-kit':
-                'Recommended for interactive Controller v6.3+ PRD prototypes & React S* UI demos, but NOT connected as a Remote MCP yet (local repo/npm package only).',
+                'Separate LIVE Remote MCP at https://omada-uikit.chenge.ink/mcp — use it for interactive Controller v6.3+ PRD prototypes & React S* UI demos (still NOT executed inside omada-ds.chenge.ink; connect Notion/Agent to https://omada-uikit.chenge.ink/mcp).',
               'omada-reel':
-                'Recommended for rendered MP4 launch/promo videos, VO & beat-synced audio, but NOT connected as a Remote MCP yet. This MCP cannot generate MP4 videos.',
+                'Recommended for rendered MP4 launch/promo videos, VO & beat-synced audio, but NOT connected as a Remote MCP yet (planned at https://omada-reel.chenge.ink/mcp). This MCP cannot generate MP4 videos.',
             },
             migrationDocTopic: 'Call omada_get_spec(topic="migration") for the full legacy Notion Skill v3.4.0 -> v4.2.1 mapping and future ui-kit / reel integration plans.',
           },

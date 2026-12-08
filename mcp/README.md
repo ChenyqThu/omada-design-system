@@ -24,7 +24,8 @@ Full-power **Streamable HTTP MCP** server with dual-mode **OAuth 2.1 + Static Be
 
 ## Capability Boundaries & Legacy `v3.4.0` Migration
 See [docs/MIGRATION-FROM-NOTION-V3.4.md](../docs/MIGRATION-FROM-NOTION-V3.4.md) (also readable over MCP via `omada_get_spec(topic="migration")` or resource `omada://migration`):
-- **Not connected in this Remote MCP**: **`omada-ui-kit`** (interactive React `S*` Controller UI prototypes) and **`omada-reel`** (rendered MP4 launch/promo videos). Do not treat `omada_query_assets` as full `omada-ui-kit` or expect MP4 video rendering from this server.
+- **Separate LIVE Remote MCP — `omada-ui-kit`**: `https://omada-uikit.chenge.ink/mcp` (interactive React `S*` Controller v6.3 PRD prototypes + `OmadaAgentProvider`; do not treat `omada_query_assets` here as full UI Kit).
+- **Not yet connected — `omada-reel`**: rendered MP4 launch/promo videos (planned at `https://omada-reel.chenge.ink/mcp`; this server cannot render MP4 videos).
 
 ## Client Connection Recipes
 
